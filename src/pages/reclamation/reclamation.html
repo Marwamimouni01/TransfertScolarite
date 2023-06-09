@@ -1,0 +1,122 @@
+<div class="scroll-content" style="padding-bottom: 60%;">
+
+  <div class="header">
+    <div class="nav">
+      <div class="row" style="display: flex">
+        <ion-menu-button slot="start" autoHide="false" (click)="openMenu()">
+          <ion-icon  src="../../assets/imgs/LIST.svg"></ion-icon>
+        </ion-menu-button>
+        <ion-col size="10" class="nav">
+          <span>Réclamation</span>
+        </ion-col>
+      </div>
+    </div>
+    <div class="uk-margin uk-padding">
+      <p style="color: #fff">Détaillez votre réclamation :</p>
+    </div>
+  </div>
+          <form #form="ngForm" (ngSubmit)="sendReclamation()" novalidate>
+      <div class="reclamation-area" style="  margin-top: 29px;">
+
+                 <div class="para-gbtn">
+            <ion-row style="margin-left: 4px;">
+                  <div class="form-group " style="margin-left: -14px; width: 93%;">
+
+                      <ion-select style="margin-left: 25px; border-top: none; border-left: none; border-right: none;margin-bottom: 20px" interface="popover" class="para-gbtn1 button uk-select recList " [(ngModel)]="reclamation.type"  id="form-horizontal-select" placeholder="Type" name="type">
+                        <!-- <ion-option  value="" class="option" disabled="true">
+                        Reclamation
+                        </ion-option> -->
+                        <ion-select-option style="font-size: 10px" value="J'ai pas reçu mon swift" class="option">J'ai pas reçu mon swift </ion-select-option>
+                        <ion-select-option style="font-size: 10px" value="Transfert non effectué" class="option">Transfert non effectué </ion-select-option>
+                        <ion-select-option style="font-size: 10px" value="Autre réclamation" class="option">Autre réclamation</ion-select-option>
+
+                    </ion-select>
+                  </div>
+              </ion-row>
+
+                   <ion-row>
+                     <ion-col col-12>
+                       <div class="form-group">
+
+                         <ion-select style="padding-left: 0;margin-left: 11px;width: 94%;border-top: none; border-left: none; border-right: none;margin-bottom: 20px" interface="popover" class="para-gbtn1 button uk-select recList " [(ngModel)]="rib_beneficiaire"  id="form-horizontal-select-1"   placeholder="Dossier Scolarité" name="benefrib">
+                           <ion-select-option  value="" class="option" disabled="true" style="font-size: 10px" class="option  ">
+                             Dossier Scolarité
+                           </ion-select-option>
+
+                           <div *ngFor="let c of newdossiers" >
+                             <ion-select-option value="{{c.RACINE_COMPTE}}{{c.NUM_DOSSIER}}" class="option" style="font-size: 10px" class="option  ">
+                               {{c.NUM_DOSSIER}}||{{c.NOM_BENEFICIAIRE}}
+                             </ion-select-option>
+                           </div>
+                         </ion-select>
+                       </div>
+                     </ion-col>
+                   </ion-row>
+
+
+      <div class="input-group" >
+        <input style="border-bottom-style: solid;border-bottom-color: lightgrey;border-bottom-width: thin;color: #3659A2 !important; border-top: 0; border-left: 0; border-right: 0; width: 92%; margin-left: 15px;margin-bottom: 20px" type="text" name="email" placeholder="E-mail" id="email" value="Email" [(ngModel)]="reclamation.email" >
+      </div>
+
+      <div class="input-group">
+        <input style="border-bottom-style: solid;border-bottom-color: lightgrey;border-bottom-width: thin;color: #3659A2 !important; border-top: 0; border-left: 0; border-right: 0; width: 92%; margin-left: 15px;margin-bottom: 20px" type="text" name="objet" id="objet" placeholder="Objet" value="objet" [(ngModel)]="reclamation.objet">
+      </div>
+
+      <div class="input-group">
+        <input style="border-bottom-style: solid;border-bottom-color: lightgrey;border-bottom-width: thin;color: #3659A2 !important; border-top: 0; border-left: 0; border-right: 0; width: 92%; margin-left: 15px;margin-bottom: 20px" type="textarea" rows="4" name="contenu" placeholder="Contenu" id="contenu" value="Contenu" [(ngModel)]="reclamation.contenu">
+      </div>
+
+     </div>
+
+    <div class="uk-margin" style="text-align: center">
+      <button type="submit" class="sumt uk-button uk-stb uk-width-1-1 uk-margin-small-bottom">E<span style="text-transform: lowercase">nvoyer une réclamation</span></button>
+    </div>
+
+  </div>
+ </form>
+
+
+</div>
+
+<!-- Popup menu logout -->
+<div id="modal-logout" class="uk-flex-top" uk-modal>
+<div style="border-radius: 10px;text-align: center;" class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+
+    <button class="uk-modal-close-default" type="button" uk-close></button>
+
+    <h5 style="color: red">Êtes-vous sûr de vouloir <br> vous déconnecter ?</h5>
+
+    <div class="uk-button-group">
+      <a href="">
+        <img src="../../assets/imgs/valider.svg" alt="">
+        Valider
+      </a>
+      <a href="">
+        <img src="../../assets/imgs/annuler.svg" alt="">
+        Annuler
+      </a>
+    </div>
+
+</div>
+</div>
+
+<!-- Footer -->
+<nav class="mobile-bottom-nav">
+  <div class="mobile-bottom-nav__item left-menu">
+    <a (click)="goCompte()" class="mobile-bottom-nav__item-content ">
+      <img src="../../assets/imgs/comptes.svg" alt="" style=" width: 23px; height: 23px; align-self: center;">
+      Mes comptes
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item home-menu">
+    <a (click)="goHome()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/home.svg" alt="">
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item right-menu">
+    <a (click)="goAide()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/aide.svg" alt="" style="width: 23px; height: 23px; align-self: center;">
+      Aide
+    </a>
+  </div>
+</nav>

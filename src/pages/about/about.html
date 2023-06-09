@@ -1,0 +1,84 @@
+<div class="scroll-content">
+
+  <div class="header">
+    <div class="nav">
+      <div class="row" style="display: flex">
+        <ion-menu-button slot="start" autoHide="false" (click)="openMenu()">
+          <ion-icon  src="../../assets/imgs/LIST.svg"></ion-icon>
+        </ion-menu-button>
+        <ion-col size="10" class="nav">
+          <span>A propos</span>
+        </ion-col>
+      </div>
+    </div>
+    <div class="logo-stb-header">
+      <img src="../../assets/imgs/STB-white.svg">
+    </div>
+  </div>
+
+
+    <div class="about-area">
+      <h2>DigiTransfertScolarité v3.1.1</h2>
+      <p>
+        Copyright © 2019 STB Bank <br>
+        Tous doits réservés
+      </p>
+    </div>
+
+    <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="fab-position">
+      <ion-fab-button  class="custom-fab-button">
+        <ion-icon name="chevron-back" style="color: white"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-list side="start">
+        <ion-fab-button  class="custom-fab-button" (click)="openURL('https://www.facebook.com/SocieteTunisiennedeBanquePageOfficielle/')"><ion-icon  style="color: white"name="logo-facebook"></ion-icon></ion-fab-button>
+        <ion-fab-button  class="custom-fab-button" (click)="openURL('https://twitter.com/stb_labanque')"><ion-icon style="color: white" name="logo-twitter"></ion-icon></ion-fab-button>
+        <ion-fab-button  class="custom-fab-button" (click)="openURL('https://www.youtube.com/channel/UCJg6riifVGydl3BiU1-an_w')"><ion-icon style="color: white" name="logo-youtube"></ion-icon></ion-fab-button>
+        <ion-fab-button  class="custom-fab-button" (click)="openURL('https://www.linkedin.com/company/stb-bank/')"><ion-icon style="color: white" name="logo-linkedin"></ion-icon></ion-fab-button>
+        <ion-fab-button  class="custom-fab-button" (click)="openURL('https://www.instagram.com/stbbank/')"><ion-icon style="color: white" name="logo-instagram"></ion-icon></ion-fab-button>
+      </ion-fab-list>
+    </ion-fab>
+  </div>
+
+
+<!-- Popup menu logout -->
+<div id="modal-logout" class="uk-flex-top" uk-modal>
+  <div style="border-radius: 10px;text-align: center;" class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+
+      <button class="uk-modal-close-default" type="button" uk-close></button>
+
+      <h5 style="color: red">Êtes-vous sûr de vouloir <br> vous déconnecter ?</h5>
+
+      <div class="uk-button-group">
+        <a href="">
+          <img src="../../assets/imgs/valider.svg" alt="">
+          Valider
+        </a>
+        <a href="">
+          <img src="../../assets/imgs/annuler.svg" alt="">
+          Annuler
+        </a>
+      </div>
+
+  </div>
+</div>
+
+<!-- Footer -->
+<nav class="mobile-bottom-nav">
+  <div class="mobile-bottom-nav__item left-menu">
+    <a (click)="goCompte()" class="mobile-bottom-nav__item-content ">
+      <img src="../../assets/imgs/comptes.svg" alt="" style=" width: 23px; height: 23px; align-self: center;">
+      Mes comptes
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item home-menu">
+    <a (click)="goHome()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/home.svg" alt="">
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item right-menu">
+    <a (click)="goAide()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/aide.svg" alt="" style="width: 23px; height: 23px; align-self: center;">
+      Aide
+    </a>
+  </div>
+</nav>

@@ -1,0 +1,300 @@
+<div class="">
+
+  <div class="header">
+    <div class="nav">
+      <div class="row" style="display: flex">
+        <ion-menu-button slot="start" autoHide="false" (click)="openMenu()">
+          <ion-icon  src="../../assets/imgs/LIST.svg"></ion-icon>
+        </ion-menu-button>
+        <ion-col size="9" class="nav">
+          <span>Informations personnelles</span>
+        </ion-col>
+      </div>
+    </div>
+    <div class="uk-margin uk-padding">
+      <p style="color: #fff">{{nom}}</p>
+      <p style="color: #fff">{{mobiletn}}</p>
+    </div>
+  </div>
+
+  <div class="information-area" >
+    <div class=" scroll-content" style="overflow: scroll;" class="testhome">
+      <form [formGroup]="FormDonneesEnvoie" novalidate>
+      <div class="input-group" >
+        <ion-row >
+          <div class="line" [class.invalid]="isInputInvalid('countrycode')">
+            <svg style="width: 5%;margin-left: 15px;top: 15px !important;" xmlns='http://www.w3.org/2000/svg' class='ionicon' viewBox='0 0 512 512'>
+              <title>Call</title>
+              <path d='M451 374c-15.88-16-54.34-39.35-73-48.76-24.3-12.24-26.3-13.24-45.4.95-12.74 9.47-21.21 17.93-36.12 14.75s-47.31-21.11-75.68-49.39-47.34-61.62-50.53-76.48 5.41-23.23 14.79-36c13.22-18 12.22-21 .92-45.3-8.81-18.9-32.84-57-48.9-72.8C119.9 44 119.9 47 108.83 51.6A160.15 160.15 0 0083 65.37C67 76 58.12 84.83 51.91 98.1s-9 44.38 23.07 102.64 54.57 88.05 101.14 134.49S258.5 406.64 310.85 436c64.76 36.27 89.6 29.2 102.91 23s22.18-15 32.83-31a159.09 159.09 0 0013.8-25.8C465 391.17 468 391.17 451 374z' fill='none' stroke='currentColor' stroke-miterlimit='10' stroke-width='32'/>
+            </svg>
+            *
+            <ion-col col-4>
+              <select class="input-field" style="margin-left: 10px;height: 100%;" name="type" formControlName="countrycode">
+                <option value="" disabled selected>Pays</option>
+                <option *ngFor="let c of finalCountries; let idx = index" [selected]="idx === 0" [value]="c.dial_code">
+                  {{'(' + c.dial_code + ') ' + c.name}}
+                </option>
+              </select>
+            </ion-col>
+            <ion-col col-6 style="margin-right: 15px;">
+              <input class="input-field" type="number" name="Mobile professionnel" id="mobile1" formControlName="mobile1" [placeholder]="'Mobile pro'" >
+            </ion-col>
+          </div>
+
+        </ion-row>
+     <ion-row>
+       <ion-col col-4>
+        <div style="padding-left: 50px;color:red;font-size: 12px;"
+        *ngIf="FormDonneesEnvoie.controls['countrycode'].touched && !FormDonneesEnvoie.controls['countrycode'].valid">
+        <span *ngIf="FormDonneesEnvoie.controls['countrycode'].hasError('required') ">
+         Veuillez choisir un pays
+        </span>
+        </div>
+      <div *ngIf="countrycode!=='Pays'">
+        <div style="padding-left: 43%;color:green;font-size: 12px;" *ngIf="!FormDonneesEnvoie.controls['countrycode'].touched || FormDonneesEnvoie.controls['countrycode'].valid" >
+        </div>
+      </div>
+       </ion-col>
+       <ion-col col-6>
+        <div style="padding-left: 16px;color:red;font-size: 12px;"
+        *ngIf="FormDonneesEnvoie.controls['mobile1'].touched && !FormDonneesEnvoie.controls['mobile1'].valid">
+        <span *ngIf="FormDonneesEnvoie.controls['mobile1'].hasError('required') ">
+          Le champ mobile ne peut pas être vide
+        </span>
+      </div>
+
+      <div style="padding-left: 43%;color:green;font-size: 12px;"
+      *ngIf="!FormDonneesEnvoie.controls['mobile1'].touched || FormDonneesEnvoie.controls['mobile1'].valid">
+    </div>
+       </ion-col>
+     </ion-row>
+      </div>
+
+      <div class="input-group" style="margin-right: 16px;">
+        <div class="line" [class.invalid]="isInputInvalid('email')">
+          <svg style="width: 5%;margin-left: 15px;top: 15px !important;" xmlns='http://www.w3.org/2000/svg' class='ionicon' viewBox='0 0 512 512'>
+            <title>Mail</title>
+            <rect x='48' y='96' width='416' height='320' rx='40' ry='40' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='32'/>
+            <path fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='32' d='M112 160l144 112 144-112'/>
+          </svg>
+          *
+          <input type="text" name="" id="email"  formControlName="email" class="input-field" placeholder="Email" >
+        </div>
+
+      <div style="padding-left: 50px;color:red;font-size: 12px;"
+        *ngIf="FormDonneesEnvoie.controls['email'].touched && !FormDonneesEnvoie.controls['email'].valid">
+          <span *ngIf="FormDonneesEnvoie.controls['email'].hasError('required') ">
+            Le champs mail ne doit pas être vide
+          </span>
+          <span *ngIf="FormDonneesEnvoie.controls['email'].hasError('email') ">
+            Veuillez saisir un mail valide
+          </span>
+      </div>
+      <div style="padding-left: 16px;color:green;font-size: 12px;margin-bottom: 10px"
+      *ngIf="!FormDonneesEnvoie.controls['email'].touched || FormDonneesEnvoie.controls['email'].valid">
+      </div>
+      </div>
+      <div class="input-group" style="margin-right: 16px;">
+        <div class="line" [class.invalid]="isInputInvalid('Emailpro')">
+          <svg style="width: 5%;margin-left: 15px;top: 15px !important;" xmlns='http://www.w3.org/2000/svg' class='ionicon' viewBox='0 0 512 512'>
+            <title>Mail</title>
+            <rect x='48' y='96' width='416' height='320' rx='40' ry='40' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='32'/>
+            <path fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='32' d='M112 160l144 112 144-112'/>
+
+          </svg>
+          *
+          <input class="input-field"  type="text" name=""  id="Emailpro"  formControlName="Emailpro" placeholder="Email pro" (change)="modelChange($event)" required>
+        </div>
+
+         <div style="padding-left: 50px;color:red;font-size: 12px;margin-bottom: 10px"
+         *ngIf="FormDonneesEnvoie.controls['Emailpro'].touched && !FormDonneesEnvoie.controls['Emailpro'].valid">
+           <span *ngIf="FormDonneesEnvoie.controls['Emailpro'].hasError('required') ">
+             Le champs mail ne doit pas être vide
+           </span>
+           <br>
+           <span *ngIf="FormDonneesEnvoie.controls['Emailpro'].hasError('email') ">
+             Veuillez saisir un mail valide
+           </span>
+
+         </div>
+         <div style="padding-left: 16px;color:green;font-size: 12px;margin-bottom: 10px"
+         *ngIf="!FormDonneesEnvoie.controls['Emailpro'].touched || FormDonneesEnvoie.controls['Emailpro'].valid">
+         </div>
+
+
+      </div>
+
+      <div class="input-group" style="margin-right: 16px;">
+        <div class="line" [class.invalid]="isInputInvalid('profession')">
+          <svg style="width: 5%;margin-left: 16px;top: 15px !important;" xmlns='http://www.w3.org/2000/svg' class='ionicon' viewBox='0 0 512 512'>
+            <title>Bag Handle</title>
+            <path d='M80 176a16 16 0 00-16 16v216c0 30.24 25.76 56 56 56h272c30.24 0 56-24.51 56-54.75V192a16 16 0 00-16-16zM160 176v-32a96 96 0 0196-96h0a96 96 0 0196 96v32' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='32'/>
+            <path d='M160 224v16a96 96 0 0096 96h0a96 96 0 0096-96v-16' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='32'/>
+          </svg>
+          <div> </div>
+
+          <input type="text" name="" class="input-field" formControlName="profession"    id="profession" color="steelblue" placeholder="Profession">
+        </div>
+
+      </div>
+
+      <div class="input-group" style="margin-right: 16px;">
+        <div class="line" [class.invalid]="isInputInvalid('Societe')">
+          <svg style="width: 5%;margin-left: 15px;top: 15px !important;" xmlns='http://www.w3.org/2000/svg' class='ionicon' viewBox='0 0 512 512'>
+            <title>Home</title>
+            <path d='M80 212v236a16 16 0 0016 16h96V328a24 24 0 0124-24h80a24 24 0 0124 24v136h96a16 16 0 0016-16V212' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='32'/>
+            <path d='M480 256L266.89 52c-5-5.28-16.69-5.34-21.78 0L32 256M400 179V64h-48v69' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='32'/>
+          </svg>
+          <div> </div>
+          <input type="text" name="" id="Societe" class="input-field" formControlName="Societe"   color="steelblue" placeholder="Etablissement">
+        </div>
+
+      </div>
+<br>
+
+      <div class="input-group">
+      <ion-list style="background: white">
+        <div class="line" [class.invalid]="isInputInvalid('selectedItems')">
+          <svg style="width: 5%;margin-left: 15px;top: 15px !important;" xmlns='http://www.w3.org/2000/svg' class='ionicon' viewBox='0 0 512 512'>
+            <title>Trending Up</title>
+            <path fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='32' d='M352 144h112v112'/>
+            <path d='M48 368l121.37-121.37a32 32 0 0145.26 0l50.74 50.74a32 32 0 0045.26 0L448 160' fill='none' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='32'/>
+          </svg>
+          <ion-item  style="margin-right: 16px;width: 92%">
+            <!--          <img src="../../assets/imgs/trending-up-outline.svg" alt="" style="width: 5%;margin-left: 15px;top: 15px !important;">-->
+
+            <ion-label style="color: #4993BC;">Voie de confirmation(OTP)</ion-label>
+            <ion-select interface="popover" formControlName="selectedItems">
+              <ion-select-option *ngIf="mobiletn!== null && mobiletn !== ''" value="mobiletn" class="option">{{mobiletn}}</ion-select-option>
+              <ion-select-option *ngIf="email!== null && email !== ''" value="email" class="option">{{email}}</ion-select-option>
+              <ion-select-option *ngIf="Emailpro!== null && Emailpro !== ''" [value]="Emailpro" class="option">{{Emailpro}}</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </div>
+
+        <div style="padding-left: 50px;color:red;font-size: 12px;"
+        *ngIf="FormDonneesEnvoie.controls['selectedItems'].touched && !FormDonneesEnvoie.controls['selectedItems'].valid">
+        <span *ngIf="FormDonneesEnvoie.controls['selectedItems'].hasError('required') ">
+         Veuillez choisir un canal
+        </span>
+        </div>
+        <div style="padding-left: 16px;color:green;font-size: 12px;"
+        *ngIf="!FormDonneesEnvoie.controls['selectedItems'].touched || FormDonneesEnvoie.controls['selectedItems'].valid">
+        </div>
+        </ion-list>
+      </div>
+      <div class="uk-margin">
+        <ion-button class="uk-button uk-stb uk-width-1-1 uk-margin-small-bottom" (click)="sendemail()"  [disabled]="!FormDonneesEnvoie.valid" >V<span style="text-transform: lowercase">alider</span></ion-button>
+      </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Popup menu logout -->
+<div id="modal-logout" class="uk-flex-top" uk-modal>
+  <div style="border-radius: 10px;text-align: center;" class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+
+    <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #4993BC; border-radius: 22px;color: #4993BC;"></button>
+
+    <h5 style="color: red">Êtes-vous sûr de vouloir <br> vous déconnecter ?</h5>
+
+    <div class="uk-button-group">
+      <a href="">
+        <img src="../../assets/imgs/valider.svg" alt="">
+        Valider
+      </a>
+      <a href="">
+        <img src="../../assets/imgs/annuler.svg" alt="">
+        Annuler
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Popup validation des champs -->
+<div id="modal-valid" class="uk-flex-top" uk-modal>
+    <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+
+      <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #4993BC; border-radius: 22px;color: #4993BC;"></button>
+
+      <h5 style="color: red">Vos informations ont été modifiées <br> avec succès!</h5>
+
+      <div class="uk-button-group">
+          <a class="uk-modal-close-default" style="margin-right: 0;    position: initial;">
+          <img src="../../assets/imgs/valider.svg" alt="" >
+          Retour
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+
+<!-- Popup erreur -->
+<div id="modal-error" class="uk-flex-top" uk-modal>
+    <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+
+      <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #4993BC; border-radius: 22px;color: #4993BC;"></button>
+
+      <h5 style="color: red">La référence d'objet n'est pas définie  <br> à une instance d'un objet!</h5>
+
+      <div class="uk-button-group">
+          <a class="uk-modal-close-default" style="margin-right: 0;    position: initial;">
+          <img src="../../assets/imgs/valider.svg" alt="" >
+          Retour
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+
+<!-- Popup erreur mot de passe -->
+<div id="modal-error-pwd" class="uk-flex-top" uk-modal>
+    <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+
+      <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #4993BC; border-radius: 22px;color: #4993BC;"></button>
+
+      <h5 style="color: red">Votre identifiant et/ou mot de passe est incorrect!  <br> Vérifier vos identifiants de connexion!</h5>
+
+      <div class="uk-button-group">
+          <a class="uk-modal-close-default" style="margin-right: 0;    position: initial;">
+          <img src="../../assets/imgs/valider.svg" alt="" >
+          Retour
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-Mail" class="uk-flex-top" uk-modal >
+    <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+        <button class="uk-modal-close-default" type="button"><img src="../../assets/imgs/modal-close.svg"></button>
+        <div class="header-modal">
+          <p>Poursuivre la confirmation via votre email</p>
+          <p style="color: darkblue;">{{email1}}</p>
+        </div>
+    </div>
+  </div>
+
+<!-- Footer -->
+<nav class="mobile-bottom-nav">
+  <div class="mobile-bottom-nav__item left-menu">
+    <a (click)="goCompte()" class="mobile-bottom-nav__item-content ">
+      <img src="../../assets/imgs/comptes.svg" alt="" style=" width: 23px; height: 23px; align-self: center;">
+      Mes comptes
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item home-menu">
+    <a (click)="goHome()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/home.svg" alt="">
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item right-menu">
+    <a (click)="goAide()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/aide.svg" alt="" style="width: 23px; height: 23px; align-self: center;">
+      Aide
+    </a>
+  </div>
+</nav>

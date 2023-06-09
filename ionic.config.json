@@ -1,0 +1,7 @@
+{
+  "name": "Digi Transfert",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

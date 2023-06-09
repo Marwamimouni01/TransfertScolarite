@@ -1,0 +1,269 @@
+<div class="scroll-content">
+  <div class="header">
+    <div class="nav">
+      <div class="row" style="display: flex">
+        <ion-menu-button slot="start" autoHide="false" (click)="openMenu()">
+          <ion-icon  src="../../assets/imgs/LIST.svg"></ion-icon>
+        </ion-menu-button>
+        <ion-col size="9" class="nav">
+          <span>Mes comptes</span>
+        </ion-col>
+      </div>
+    </div>
+    <div class="uk-margin uk-padding">
+      <p style="color: #fff">Choisissez votre compte dans la liste <br />
+        suivante :
+      </p>
+    </div>
+  </div>
+
+  <div
+    *ngIf="comptes!==' '"
+    class="comptes-area"
+    style="height: 470px; overflow-y: scroll"
+  >
+    <div>
+      <div class="lists" *ngFor="let c of comptes">
+        <div
+          class=""
+          style="width: 100%"
+          *ngIf="!c.name.toLowerCase().includes('compte technique')  && !c.name.toLowerCase().includes('compte technologique') "
+        >
+          <div *ngIf=" c.id_product !=='PBA'">
+            <div class="list uk-card uk-card-default">
+              <div class="row" style="margin-bottom: 6px">
+                <div class="col-xs-12">
+                  <div class="ligne1">
+                    <span style="text-transform: capitalize !important"
+                      >{{c.name}}</span
+                    >
+                    <span class="type-t" *ngIf=" c.id_product ==='SAA'">T</span>
+                    <span class="type-c" *ngIf=" c.id_product !=='SAA'">C</span>
+                  </div>
+                  <div class="ligne2">
+                    <span style="text-transform: capitalize"
+                      >{{c.fullname}}</span
+                    ><br />
+                    <!-- <span>{{c.rib.replace(c.rib.substring(15,11),"XXXX").substring(5,18)}}</span><br> -->
+                    <span>{{c.accountnumber}}</span><br />
+                    <span class="solde" *ngIf="c.balance.indexOf('-') !== -1"
+                      >{{c.balance}} {{c.code_devise}}</span
+                    >
+                    <span
+                      *ngIf="c.balance.indexOf('-') === -1"
+                      style="
+                        color: #17c135;
+                        display: block;
+                        text-align: right;
+                        font-size: 16px;
+                        font-weight: 600;
+                      "
+                      >{{c.balance}} {{c.code_devise}}</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <a class="animated fadeInDown fast delay-1s aExtrait" (click)="goExtrait(c.rib)">
+                Extrait >>
+              </a>
+            </div>
+          </div>
+
+          <div
+            *ngIf=" c.id_product ==='PBA' && c.operation_Mean === 'Livret Epargne'"
+          >
+            <div class="list uk-card uk-card-default">
+              <div
+                class="row"
+                style="margin-bottom: 6px"
+                uk-toggle="target: #modal-info-cartes"
+              >
+                <div class="col-xs-12">
+                  <div class="ligne1">
+                    <span style="text-transform: capitalize !important"
+                      >{{c.name}}</span
+                    >
+                    <span class="type-e">E</span>
+                  </div>
+                  <div class="ligne2">
+                    <span style="text-transform: capitalize"
+                      >{{c.fullname}}</span
+                    ><br />
+                    <!-- <span>{{c.rib.replace(c.rib.substring(15,11),"XXXX").substring(5,18)}}</span><br> -->
+                    <span>{{c.accountnumber}}</span><br />
+                    <span class="solde" *ngIf="c.balance.indexOf('-') !== -1"
+                      >{{c.balance}} {{c.code_devise}}</span
+                    >
+                    <span
+                      *ngIf="c.balance.indexOf('-') === -1"
+                      style="
+                        color: #17c135;
+                        display: block;
+                        text-align: right;
+                        font-size: 16px;
+                        font-weight: 600;
+                      "
+                      >{{c.balance}} {{c.code_devise}}</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <a
+                class="animated fadeInDown fast delay-1s aExtrait"
+                (click)="goExtrait(c.rib)"
+                >Extrait >>
+              </a>
+            </div>
+          </div>
+
+          <div
+            *ngIf=" c.id_product ==='PBA' && c.operation_Mean !== 'Livret Epargne'"
+          >
+            <div class="list uk-card uk-card-default">
+              <div class="row" style="margin-bottom: 6px" (click)="go_Mes_Cartes(c.rib,c.fullname)">
+                <div class="col-xs-12">
+                  <div class="ligne1">
+                    <span style="text-transform: capitalize !important"
+                      >{{c.name}}</span
+                    >
+                    <span class="type-e">E</span>
+                  </div>
+                  <div class="ligne2">
+                    <span style="text-transform: capitalize"
+                      >{{c.fullname}}</span
+                    ><br />
+                    <!-- <span>{{c.rib.replace(c.rib.substring(15,11),"XXXX").substring(5,18)}}</span><br> -->
+                    <span>{{c.accountnumber}}</span><br />
+                    <span class="solde" *ngIf="c.balance.indexOf('-') !== -1"
+                      >{{c.balance}} {{c.code_devise}}</span
+                    >
+                    <span
+                      *ngIf="c.balance.indexOf('-') === -1"
+                      style="
+                        color: #17c135;
+                        display: block;
+                        text-align: right;
+                        font-size: 16px;
+                        font-weight: 600;
+                      "
+                      >{{c.balance}} {{c.code_devise}}</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <a class="animated fadeInDown fast delay-1s aExtrait" (click)="goExtrait(c.rib)">
+                Extrait >>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup no account -->
+<div id="modal_no_account" class="uk-flex-top" uk-modal>
+  <div
+    class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical"
+    style="
+      height: 247px;
+      width: 323px;
+      text-align: center;
+      border-radius: 21px;
+      color: #aa9e9e !important;
+    "
+  >
+    <button
+      class="uk-modal-close-default"
+      style="
+        border: 2px solid #4993bc !important;
+        border-radius: 22px;
+        color: #4993bc;
+      "
+      type="button"
+      uk-close
+    ></button>
+    <h3 style="color: red" style="font-weight: normal !important">
+      Profil non elligible aux Comptes
+    </h3>
+    <br />
+    <p style="font-size: 16px; margin-top: -8px">
+      Ce type de profil ne supporte pas les comptes !
+    </p>
+  </div>
+</div>
+
+<!-- Popup no cards -->
+<div id="modal-info-cartes" class="uk-flex-top" uk-modal>
+  <div
+    class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical"
+    style="
+      height: 247px;
+      width: 323px;
+      text-align: center;
+      border-radius: 21px;
+      color: #aa9e9e !important;
+    "
+  >
+    <button
+      class="uk-modal-close-default"
+      style="
+        border: 2px solid #aa9e9e !important;
+        border-radius: 22px;
+        color: #aa9e9e;
+      "
+      type="button"
+      uk-close
+    ></button>
+    <br />
+    <h3 class="danger-color" style="font-weight: normal !important ; color: red;">
+      Compte non éligible aux cartes
+    </h3>
+    <br />
+  </div>
+</div>
+
+<!-- Popup menu logout -->
+<div id="modal-logout" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button class="uk-modal-close-default" type="button" uk-close></button>
+
+    <h5 style="color: red">
+      Êtes-vous sûr de vouloir <br />
+      vous déconnecter ?
+    </h5>
+
+    <div class="uk-button-group">
+      <a href="">
+        <img src="../../../assets/imgs/valider.svg" alt="" />
+        Valider
+      </a>
+      <a href="">
+        <img src="../../../assets/imgs/annuler.svg" alt="" />
+        Annuler
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<nav class="mobile-bottom-nav">
+  <div class="mobile-bottom-nav__item left-menu">
+    <a (click)="goCompte()" class="mobile-bottom-nav__item-content ">
+      <img src="../../assets/imgs/comptes.svg" alt="" style=" width: 23px; height: 23px; align-self: center;">
+      Mes comptes
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item home-menu">
+    <a (click)="goHome()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/home.svg" alt="">
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item right-menu">
+    <a (click)="goAide()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/aide.svg" alt="" style="width: 23px; height: 23px; align-self: center;">
+      Aide
+    </a>
+  </div>
+</nav>

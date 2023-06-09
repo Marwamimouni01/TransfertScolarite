@@ -1,0 +1,656 @@
+<div class="login-form">
+  <img src="../../assets/imgs/logo-stb.svg" class="login-logo" />
+  <a href="€">
+  </a>
+  <form class="login-form uk-margin uk-padding">
+    <div class="uk-margin" *ngIf="UserNameDigiTransfert?.length > 0">
+      <div class="uk-inline uk-width-1-1">
+        <span class="uk-form-icon" uk-icon="icon: user"></span>
+        <input
+          class="uk-input"
+          type="text"
+          placeholder="Login"
+          [(ngModel)]="UserName"
+          name="login"
+          disabled
+        />
+      </div>
+    </div>
+
+    <div
+      class="uk-margin"
+      *ngIf="UserNameDigiTransfert?.length === 0 || !UserNameDigiTransfert "
+    >
+      <div class="uk-inline uk-width-1-1">
+        <span class="uk-form-icon" uk-icon="icon: user"></span>
+        <input
+          class="uk-input"
+          type="text"
+          placeholder="Login"
+          [(ngModel)]="UserName"
+          name="login"
+        />
+      </div>
+    </div>
+
+    <div class="uk-margin">
+      <div class="uk-inline uk-width-1-1">
+        <span class="uk-form-icon" uk-icon="icon: lock"></span>
+        <input
+          class="uk-input"
+          [type]="getType()"
+          placeholder="Mot de passe"
+          [(ngModel)]="Password"
+          name="pwd"
+        />
+        <a
+          href="#"
+          class="uk-form-icon uk-form-icon-flip"
+          (click)="toggleTextPassword()"
+        >
+          <img src="../../assets/imgs/show.svg" />
+        </a>
+      </div>
+    </div>
+
+    <div class="uk-margin">
+      <div class="uk-inline uk-width-1-1" (click)="resetUser()">
+        <span
+          class="uk-form-icon"
+          uk-icon="icon:  plus-circle"
+          style="width: 17px !important; color: #3659a2 !important"
+        >
+        </span>
+        <p
+          style="
+            text-align: left !important;
+            padding: 0px 26px !important;
+            margin: 0px !important;
+            color: #3659a2 !important;
+          "
+        >
+          Changer Login
+        </p>
+      </div>
+    </div>
+
+    <div class="uk-margin">
+      <button
+        class="uk-button uk-stb uk-width-1-1 uk-margin-small-bottom"
+        (click)="goHome(UserName, Password)"
+      >
+        C<span style="text-transform: lowercase">onnexion</span>
+      </button>
+
+      <a
+        class="login-text-last"
+        href="#modal-auth-failed"
+        id="b_tt"
+        uk-toggle
+      ></a>
+    </div>
+  </form>
+
+  <div class="uk-margin" (click)="goAdhesion()">
+    <a class="login-text-first"> Pas inscrit? Créer un compte</a>
+  </div>
+
+  <div class="uk-margin">
+    <a class="login-text-last" (click)="goPasswordOublie()"
+    >Mot de passe oublié ?</a
+    >
+  </div>
+
+  <div class="about-area">
+    <h6 style="    color: #3659a2 !important">
+      DigiTransfertScolarité version: {{apk_ver}}
+    </h6>
+    <p style="font-size: 10px !important">
+      Copyright © 2019 STB Bank <br />
+      Tous droits réservés
+    </p>
+  </div>
+</div>
+
+<!-- Popup UpDate_Critique APP   -->
+<div id="modal-uppdate_force" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <!-- <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #4993BC !important; border-radius: 22px;color: #4993BC;"></button> -->
+    <h6 class="black-color" style="text-align: center">
+      Une nouvelle version de DigiTransfertScolarité est disponible
+    </h6>
+    <h6 class="black-color" style="text-align: center">
+      Veuillez mettre à jour votre application
+    </h6>
+    <div style="text-align: center">
+      <a href="market://details?id=app.stb.digitransfert" target="_system">
+        <img src="../../assets/imgs/googleplay.png" />
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Popup UpDate_Normale APP  -->
+<div id="modal-uppdate" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button
+      class="uk-modal-close-default"
+      type="button"
+      uk-close
+      style="
+        border: 1px solid #4993bc !important;
+        border-radius: 22px;
+        color: #4993bc;
+      "
+    ></button>
+    <h6 class="black-color" style="text-align: center">
+      Une nouvelle version de DigiTransfertScolarité est disponible
+    </h6>
+    <h6 class="black-color" style="text-align: center">
+      Veuillez mettre à jour votre application
+    </h6>
+    <div style="text-align: center">
+      <a href="market://details?id=app.stb.digitransfert" target="_system">
+        <img src="../../assets/imgs/googleplay.png" />
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Forget password -->
+<div id="modal-forget-pass" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button
+      class="uk-modal-close-default"
+      type="button"
+      uk-close
+      style="border: 1px solid #4993bc; border-radius: 22px; color: #4993bc"
+    ></button>
+    <h3 style="color: red">Mot de passe oublié ?</h3>
+    <p>
+      Veuillez contacter l'agence STB <br />
+      la plus proche.
+    </p>
+  </div>
+</div>
+
+<!-- Popup failed Authentication  -->
+<div id="modal-auth-failed" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button
+      class="uk-modal-close-default"
+      type="button"
+      uk-close
+      style="
+        border: 1px solid #4993bc !important;
+        border-radius: 22px;
+        color: #4993bc;
+      "
+    ></button>
+    <h4 style="color: red">Authentification échouée</h4>
+    <p style="font-size: 12px">
+      Vérifier votre login et/ou mot de passe <br />
+      pour continuer
+    </p>
+  </div>
+</div>
+
+<div id="modal-service" class="uk-flex-top" uk-modal style="margin-top: -187px">
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button
+      class="uk-modal-close-default"
+      type="button"
+      uk-close
+      style="border: 1px solid #9eafb5; border-radius: 22px"
+    ></button>
+    <h3 style="color: red" style="font-size: 16px; font-weight: 400">
+      Informations
+    </h3>
+    <br />
+    <p style="font-size: 16px">
+      Service momentanément indisponible. <br />
+      Veuillez réessayer plus tard.
+    </p>
+  </div>
+</div>
+
+<div id="modal-tel-mdp" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button class="uk-modal-close-default" type="button" uk-close></button>
+    <h5 style="color: red">Modification mot de passe ?</h5>
+    <p>
+      Veuillez saisir les chiffres manquants <br />
+      de votre numéro de téléphone pour continuer
+    </p>
+    <h3 style="color: green" id="input00"></h3>
+    <div class="inline-flex">
+      <input
+        type="number"
+        class="num4"
+        class="uk-input"
+        style="width: 18%"
+        maxlength="1"
+        id="input01"
+        onkeyup="document.getElementById('input02').focus();"
+      />
+      <input
+        type="number"
+        class="num4"
+        class="uk-input"
+        style="width: 18%"
+        maxlength="1"
+        id="input02"
+        onkeyup="document.getElementById('input03').focus();"
+      />
+      <input
+        type="number"
+        class="num4"
+        class="uk-input"
+        style="width: 18%"
+        maxlength="1"
+        id="input03"
+        onkeyup="document.getElementById('input04').focus();"
+      />
+      <input
+        type="number"
+        class="num4"
+        class="uk-input"
+        style="width: 18%"
+        maxlength="1"
+        id="input04"
+        onkeyup="document.getElementById('input04').blur();"
+      />
+    </div>
+
+    <div class="uk-button-group" style="margin-top: 25px">
+      <a (click)="go_changement_mdp()" style="margin-right: 60px">
+        <img src="../../assets/imgs/valider.svg" />
+        Valider
+      </a>
+      <a (click)="fermerModalMdp()">
+        <img src="../../assets/imgs/annuler.svg" alt="" />
+        Annuler
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-tel-verif" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button
+      class="uk-modal-close-default"
+      type="button"
+      uk-close
+      style="border: 1px solid #9eafb5; border-radius: 22px"
+    ></button>
+
+    <h5 style="color: red">Informations</h5>
+
+    <p>Veuillez vérifier le numéro de téléphone</p>
+  </div>
+</div>
+
+<div id="modal-infos" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button
+      class="uk-modal-close-default"
+      type="button"
+      uk-close
+      style="border: 1px solid #9eafb5; border-radius: 22px"
+      (click)="openModal()"
+    ></button>
+
+    <h5 style="color: red">Renforcer votre mot de passe</h5>
+
+    <p>
+      Votre mot de passe actuel <br />
+      n'est pas suffisamment sécurisé <br />
+      et doit être renforcé<br /><br />
+      Veuillez le modifier pour accéder <br />
+      à vos services STB Direct.
+    </p>
+
+    <div class="uk-button-group" style="margin-top: 25px">
+      <a (click)="openModal()">
+        <img src="../../assets/imgs/valider.svg" />
+        Modifier votre mot de passe
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-change-mdp" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button
+      class="uk-modal-close-default"
+      type="button"
+      uk-close
+      style="border: 1px solid #9eafb5; border-radius: 22px"
+    ></button>
+
+    <h5 style="color: red">Modification mot de passe</h5>
+
+    <h6 class="" style="text-align: left">
+      Votre compte STB Direct: <span style="color: #488aff">{{UserName}}</span>
+    </h6>
+
+    <div class="uk-margin">
+      <div class="uk-inline uk-width-1-1">
+        <span class="uk-form-icon" uk-icon="icon: lock"></span>
+        <input
+          class="uk-input"
+          [type]="getType()"
+          id="mdp1"
+          style="font-size: 13px"
+          placeholder="Nouveau mot de passe"
+          [(ngModel)]="newpassword"
+        />
+        <a
+          href="#"
+          class="uk-form-icon uk-form-icon-flip"
+          (click)="toggleTextPassword()"
+        >
+          <img src="../../assets/imgs/show.svg" />
+        </a>
+      </div>
+      <p style="margin-top: 0px; text-align: left; margin-bottom: 8px">
+        <img
+          src="../../assets/imgs/thick.png"
+          style="height: 20px; width: 20px"
+        />&nbsp; &nbsp;Au moins 8 caractères
+      </p>
+      <p style="margin-top: 0px; text-align: left; margin-bottom: 8px">
+        <img
+          src="../../assets/imgs/thick.png"
+          style="height: 20px; width: 20px"
+        />&nbsp; &nbsp;Au moins 1 majuscule
+      </p>
+      <p style="margin-top: 0px; text-align: left; margin-bottom: 8px">
+        <img
+          src="../../assets/imgs/thick.png"
+          style="height: 20px; width: 20px"
+        />&nbsp; &nbsp;Au moins 1 minuscule
+      </p>
+      <p style="margin-top: 0px; text-align: left; margin-bottom: 8px">
+        <img
+          src="../../assets/imgs/thick.png"
+          style="height: 20px; width: 20px"
+        />&nbsp; &nbsp;Au moins 1 chiffre
+      </p>
+      <p style="margin-top: 0px; text-align: left; margin-bottom: 8px">
+        <img
+          src="../../assets/imgs/thick.png"
+          style="height: 20px; width: 20px"
+        />&nbsp; &nbsp;Au moins 1 caractère spécial
+      </p>
+    </div>
+
+    <div class="uk-margin">
+      <div class="uk-inline uk-width-1-1">
+        <span class="uk-form-icon" uk-icon="icon: lock"></span>
+        <input
+          class="uk-input"
+          [type]="getType1()"
+          id="mdp2"
+          style="font-size: 13px"
+          placeholder="Confirmer votre mot de passe"
+          [(ngModel)]="confirmedpassword"
+        />
+        <a
+          href="#"
+          class="uk-form-icon uk-form-icon-flip"
+          (click)="toggleTextPassword1()"
+        >
+          <img src="../../assets/imgs/show.svg" />
+        </a>
+      </div>
+    </div>
+
+    <div class="uk-button-group" style="margin-top: 25px">
+      <a (click)="go_changement_mdp_final()" style="margin-right: 60px">
+        <img src="../../assets/imgs/valider.svg" />
+        Valider
+      </a>
+      <a (click)="fermerModalChngMdp()">
+        <img src="../../assets/imgs/annuler.svg" alt="" />
+        Annuler
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-danger-pass" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button
+      class="uk-modal-close-default"
+      type="button"
+      uk-close
+      style="border: 1px solid #9eafb5; border-radius: 22px"
+    ></button>
+
+    <h5 style="color: red">Modifier votre de mot de passe</h5>
+
+    <p>
+      Erreur de modification mot de passe<br />
+      Veuillez réessayer
+    </p>
+  </div>
+</div>
+
+<div id="modal-double-pass" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button class="uk-modal-close-default" type="button" uk-close></button>
+
+    <h5 style="color: red">Modification de mot de passe</h5>
+
+    <p>
+      Les deux mots de passe ne se<br />
+      correspondent pas
+    </p>
+  </div>
+</div>
+
+<!-- modal vide  -->
+<div id="modal-vide" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button class="uk-modal-close-default" type="button" uk-close></button>
+
+    <h5 style="color: red">Modification de mot de passe</h5>
+
+    <p>
+      Veuillez remplir les champs <br />
+      manquants
+    </p>
+  </div>
+</div>
+
+<!-- Popup OTP -->
+<div id="modal-virement0" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button
+      class="uk-modal-close-default"
+      type="button"
+      uk-close
+      style="border: 1px solid #9eafb5; border-radius: 22px"
+    ></button>
+
+    <h5 class="danger-color">Modification mot de passe ?</h5>
+
+    <p>
+      Veuillez introduire le code de sécurité envoyé <br />
+      sur votre numéro de téléphone
+    </p>
+
+    <!-- <h3 style="color: green" >(216) {{numTel}}</h3> -->
+
+    <div class="inline-flex" style="display: inline-flex">
+      <input
+        type="number"
+        class="num4"
+        class="uk-input chiffre"
+        maxlength="1"
+        id="input10"
+        onkeyup="document.getElementById('input20').focus();"
+      />
+      <input
+        type="number"
+        class="num4"
+        class="uk-input chiffre"
+        maxlength="1"
+        id="input20"
+        onkeyup="document.getElementById('input30').focus();"
+      />
+      <input
+        type="number"
+        class="num4"
+        class="uk-input chiffre"
+        maxlength="1"
+        id="input30"
+        onkeyup="document.getElementById('input40').focus();"
+      />
+      <input
+        type="number"
+        class="num4"
+        class="uk-input chiffre"
+        maxlength="1"
+        id="input40"
+        onkeyup="document.getElementById('input50').focus();"
+      />
+      <input
+        type="number"
+        class="num4"
+        class="uk-input chiffre"
+        maxlength="1"
+        id="input50"
+        onkeyup="document.getElementById('input50').blur();"
+      />
+    </div>
+
+    <div></div>
+    <div class="group_valider" style="padding-top: 12%">
+      <a (click)="New_Password()" style="padding-right: 20%">
+        <img src="../../assets/imgs/valider.svg" />
+        Valider
+      </a>
+      <a (click)="fermerVirement()">
+        <img src="../../assets/imgs/annuler.svg" alt="" />
+        Annuler
+      </a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-regEx" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button class="uk-modal-close-default" type="button" uk-close></button>
+
+    <h5 class="danger-color">Modification de mot de passe</h5>
+
+    <p style="margin-top: 0px; text-align: left; margin-bottom: 2px">
+      Au moins 8 caractères
+    </p>
+    <p style="margin-top: 0px; text-align: left; margin-bottom: 2px">
+      Au moins 1 majuscule
+    </p>
+    <p style="margin-top: 0px; text-align: left; margin-bottom: 2px">
+      Au moins 1 minuscule
+    </p>
+    <p style="margin-top: 0px; text-align: left; margin-bottom: 2px">
+      Au moins 1 chiffre
+    </p>
+  </div>
+</div>
+
+<!-- Popup menu logout -->
+
+<div id="modal-success-pass" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button
+      class="uk-modal-close-default"
+      type="button"
+      (click)="goHomeFirst()"
+      uk-close
+      style="border: 1px solid #9eafb5; border-radius: 22px"
+    ></button>
+
+    <h5 style="color: green">Modification de mot de passe</h5>
+
+    <p>
+      Votre mot de passe a été modifié <br />
+      avec succès
+    </p>
+
+    <a (click)="goHomeFirst()">
+      <img src="../../assets/imgs/valider.svg" />
+      Valider
+    </a>
+  </div>
+</div>
+
+<div id="modal-uppdate1" class="uk-flex-top uppdate1" uk-modal>
+  <!-- <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical animated fadeInUp delay-1s" style="background: #2e9ec900 !important;border-radius: 21px 155px 30px 31px;width: 315px !important;"> -->
+  <div
+    class="uk-modal-dialog animated fadeInUp delay-0s"
+    style="background: transparent; width: 100%; text-align: center"
+  >
+    <div
+      class=""
+      style="background: transparent; text-align: end; margin-bottom: 5px"
+    >
+      <button
+        class="uk-modal-close-default"
+        type="button"
+        style="margin-right: -15px"
+      >
+        <img
+          src="../../assets/imgs/modal-close.svg"
+          style="margin-top: -28px"
+          (click)="ClosePopup()"
+        />
+      </button>
+
+      <img
+        class="animated fadeInRight delay-0s"
+        (click)="ClosePopup()"
+        src="../../assets/test/x1.png"
+        style="
+          box-shadow: 0 8px 20px rgb(22 23 7);
+          width: 35px;test
+          border-radius: 16px;
+        "
+        alt=""
+      />
+    </div>
+    <!-- <div class="" text-center> <img src="../../assets/popup2.png" style="/* width: 661px !important; *//* max-width: 747px; */height: 411px;margin-top: -43px;position: fixed;margin-left: -158px;"></div> -->
+    <!-- <div class="" text-right (click)="ClosePopup()"><img class="animated fadeInRight delay-2s" src="../../assets/test/x1.png" alt=""></div> -->
+    <!-- <div class="" text-right (click)="ClosePopup()"><img class="animated fadeInRight delay-2s" src="../../assets/test/x1.png" style="box-shadow: 0 8px 20px rgb(22 23 7);position: absolute;width: 35px;border-radius: 16px;top: -202px;right: -21px;" alt=""></div> -->
+    <!-- <h5 class="success-color animated fadeInUp delay-1s" style="color: white;font-size: 20px;">Votre recharge a été effectué  <br> avec succès</h5><br> -->
+    <a href="#" (click)="participer()" style="width: 100%; text-align: center">
+      <!-- <img class="animated fadeInUp delay-1s" [src]="urlImagePub"  style="box-shadow: 0 8px 20px rgb(22 23 7);margin-top: -67px!important;border-radius: 10px;width: 325px;max-width: 330px;top: -96px;position: absolute;right: -7px;"    alt=""> -->
+      <!-- <img class="animated fadeInUp delay-1s" [src]="urlImagePub"  src="../../assets/test/visuel1.jpg" style="box-shadow: 0 8px 20px rgb(22 23 7); border-radius: 10px;width: 100%;     max-width: 400px; margin-bottom : 10px ;"  alt=""> -->
+      <img
+        class="animated fadeInUp delay-0s"
+        [src]="urlImagePub"
+        style="
+          box-shadow: 0 8px 20px rgb(22 23 7);
+          border-radius: 10px;
+          width: 88%;
+          max-width: 400px;
+          margin-bottom: 10px;
+        "
+        alt=""
+      />
+    </a>
+    <!-- <a href="https://bit.ly/3mqW1LO" target="_system" rel="noreferrer" (click)="ClosePopup()"> <img  class="animated fadeInUp delay-1s"  src="https://drive.google.com/file/d/1BsP_THRJMRmrSj_VpM7sCnK8Zy3l_qcw/view?usp=sharing" style="box-shadow: 0 8px 20px rgb(22 23 7);margin-top: -67px!important;border-radius: 10px;width: 325px;max-width: 330px;top: -96px;position: absolute;right: -7px;" alt=""></a> -->
+    <div class="text-center" style="width: 100%; text-align: center">
+      <button
+        id="buttonPub"
+        class="uk-button uk-stb uk-width-1-2 uk-margin-small-bottom animated fadeInUp delay-0s"
+        style="width: 50% !important"
+        (click)="participer()"
+      >
+        {{textPub}}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,291 @@
+<div >
+  <div class="header">
+    <div class="nav">
+      <div class="row">
+        <a  class="slide-icon" (click)="backHome()"><img src="../../assets/imgs/back.svg" alt=""></a>
+        <ion-col size="8" class="nav">
+          <span>Nouveau transfert</span>
+        </ion-col>
+      </div>
+    </div>
+    <div class="uk-margin uk-padding">
+      <p style="color: #fff">Choisir le motif et le montant <br> de votre transfert :</p>
+    </div>
+  </div>
+
+  <div class="reclamation-area" style="height: 680px;overflow-y: scroll;padding-bottom: 100%;">
+
+    <ion-list style="background: white">
+        <ion-row>
+            <ion-col col-12>
+              <div class="form-group">
+                <ion-label style="color: #3659A2;font-size: 15px;font-weight: bold; margin-left: 7px;">Motif de paiement</ion-label>
+                  <ion-select interface="popover" class="selector"  [(ngModel)]="motif" placeholder="Motif de paiement">
+                    <ion-select-option  value="" class="option" disabled="true">Motif de paiement</ion-select-option>
+                    <ion-select-option value="S" class="option">Frais de séjour</ion-select-option>
+                    <ion-select-option value="I" class="option">Frais d'installation</ion-select-option>
+                    <ion-select-option value="E" class="option">Frais de Scolarité</ion-select-option>
+                </ion-select>
+              </div>
+            </ion-col>
+          </ion-row>
+        <br>
+        <ion-label style="color: #3659A2;font-size: 15px;font-weight: bold; margin-left: 11px;">Montant</ion-label>
+      <div class="input-group">
+        <input style="border-bottom-style: solid;border-bottom-color: #3659A2;border-bottom-width: thin;color: #3659A2 !important; border-top: 0; border-left: 0; border-right: 0; width: 92%; margin-left: 15px;margin-bottom: 20px" type="number" name="objet" id="objet" value="objet" [(ngModel)]="montant">
+      </div>
+        <ion-row>
+          <ion-col col-12>
+            <div class="form-group">
+              <ion-label style="color: #3659A2;font-size: 15px;font-weight: bold; margin-left: 7px;">Devise</ion-label>
+                <ion-select interface="popover" class="selector" [(ngModel)]="devises" placeholder="Devise" >
+                  <ion-select-option  value="" class="option" disabled="true">
+                      Devise
+                  </ion-select-option>
+                  <ion-select-option value="TND" class="option">TND</ion-select-option>
+                  <ion-select-option value="EUR" class="option">EUR</ion-select-option>
+                  <ion-select-option value="USD" class="option">USD</ion-select-option>
+                  <ion-select-option value="GBP" class="option">GBP</ion-select-option>
+                  <ion-select-option value="CAD" class="option">CAD</ion-select-option>
+                  <ion-select-option value="CHF" class="option">CHF</ion-select-option>
+                  <ion-select-option value="AED" class="option">AED</ion-select-option>
+                  <ion-select-option value="DZD" class="option">DZD</ion-select-option>
+                  <ion-select-option value="JPY" class="option">JPY</ion-select-option>
+                  <ion-select-option value="LYD" class="option">LYD</ion-select-option>
+                  <ion-select-option value="QAR" class="option">QAR</ion-select-option>
+                  <ion-select-option value="SAR" class="option">SAR</ion-select-option>
+                  <ion-select-option value="SEK" class="option">SEK</ion-select-option>
+              </ion-select>
+            </div>
+          </ion-col>
+      </ion-row>
+        <br>
+
+      <ion-row>
+        <ion-col col-12>
+          <div class="form-group">
+            <ion-label style="color: #3659A2;font-size: 15px;font-weight: bold; margin-left: 7px;">Négociation</ion-label>
+              <ion-select interface="popover" class="selector"  [(ngModel)]="negociation" placeholder="Négociation">
+                <ion-select-option  value="" class="option" disabled="true">
+                  Négociation
+                </ion-select-option>
+                <ion-select-option value="O" class="option">OUI</ion-select-option>
+                <ion-select-option value="N" class="option">NON</ion-select-option>
+
+            </ion-select>
+          </div>
+        </ion-col>
+      </ion-row>
+    <br>
+
+    <ion-row>
+      <ion-col col-12>
+        <div class="form-group">
+          <ion-label style="color: #3659A2;font-size: 15px;font-weight: bold; margin-left: 7px;">Frais et Commissions</ion-label>
+            <ion-select interface="popover" class="selector"  [(ngModel)]="fraischarge" placeholder="Frais et Commissions">
+              <ion-select-option  value="" class="option" disabled="true">
+                Frais et Commissions
+              </ion-select-option>
+              <ion-select-option value="TUN" class="option">Ordonnateur</ion-select-option>
+              <ion-select-option value="ETR" class="option">Bénéficiaire</ion-select-option>
+              <ion-select-option value="SHA" class="option">Partagé</ion-select-option>
+          </ion-select>
+        </div>
+      </ion-col>
+    </ion-row>
+  <br>
+    </ion-list>
+    <div class="uk-margin">
+      <ion-button class="uk-button uk-stb uk-width-1-1 uk-margin-small-bottom" (click)="GoAvantPaiement()">V<span style="text-transform: lowercase">alider</span></ion-button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-virement" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" style="text-align: center;border-radius: 10px;">
+      <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #9eafb5; border-radius: 22px;"></button>
+      <h5 style="color: green">Voulez-vous confirmer votre virement ?</h5>
+      <p>
+        Veuillez introduire le code de sécurité envoyé
+        sur {{canal1}}
+      </p>
+
+      <!-- <h3 style="color: green" >(216) {{numTel}}</h3> -->
+
+      <div class="inline-flex">
+        <input type="number" class="num4" class="uk-input" maxlength="1" id="input1" style="width: 14%;"  onkeyup="document.getElementById('input2').focus();">
+        <input type="number" class="num4" class="uk-input" maxlength="1" id="input2" style="width: 14%;"  onkeyup="document.getElementById('input3').focus();">
+        <input type="number" class="num4" class="uk-input" maxlength="1" id="input3" style="width: 14%;"  onkeyup="document.getElementById('input4').focus();">
+        <input type="number" class="num4" class="uk-input" maxlength="1" id="input4" style="width: 14%;"  onkeyup="document.getElementById('input5').focus();">
+        <input type="number" class="num4" class="uk-input" maxlength="1" id="input5" style="width: 14%;"  onkeyup="document.getElementById('input5').blur();">
+      </div>
+
+      <div class="uk-button-group" style="margin-top: 10%;">
+        <a (click)="transfert()" style="margin-right: 0%;width: 120px;">
+          <img src="../../assets/imgs/valider.svg">
+          Valider
+        </a>
+        <a (click)="fermerVirement()">
+          <img src="../../assets/imgs/annuler.svg" alt="">
+          Annuler
+        </a>
+      </div>
+
+  </div>
+</div>
+
+<div id="modal-tel" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" style="text-align: center;border-radius: 10px;">
+      <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #9eafb5; border-radius: 22px;" ></button>
+      <h5 style="color: red">Informations</h5>
+      <p>
+        Veuillez vérifier le code de sécurité !
+      </p>
+  </div>
+</div>
+
+<div id="modal-confirm-transfert" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" style="text-align: center;border-radius: 10px;">
+      <button class="uk-modal-close-default" type="button" uk-close></button>
+      <h5 style="color: green">Confirmer votre numéro de téléphone ?</h5>
+      <p>
+        Veuillez saisir les chiffres manquants <br>
+        de votre numéro de téléphone pour continuer
+      </p>
+      <h3 style="color: green">(216) {{numTel_chiffre}}</h3>
+      <div class="inline-flex">
+        <input type="number" class="num4" class="uk-input" style="width: 20%;" maxlength="1" id="input0101" onkeyup="document.getElementById('input0202').focus();">
+        <input type="number" class="num4" class="uk-input" style="width: 20%;" maxlength="1" id="input0202" onkeyup="document.getElementById('input0303').focus();">
+        <input type="number" class="num4" class="uk-input" style="width: 20%;" maxlength="1" id="input0303" onkeyup="document.getElementById('input0404').focus();">
+        <input type="number" class="num4" class="uk-input" style="width: 20%;" maxlength="1" id="input0404" onkeyup="document.getElementById('input0404').blur();">
+      </div>
+
+      <div class="uk-button-group" style="margin-top: 25px;">
+        <a (click)="go_paiement_final()" style="margin-right: 60px;" >
+          <img src="../../assets/imgs/valider.svg">
+          Valider
+        </a>
+        <a (click)="fermerPaiement()">
+          <img src="../../assets/imgs/annuler.svg" alt="">
+          Annuler
+        </a>
+      </div>
+  </div>
+</div>
+
+
+<div id="modal-tel0" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" style="text-align: center;border-radius: 10px;">
+      <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #9eafb5; border-radius: 22px;"></button>
+      <h5 style="color: red">Informations</h5>
+      <p>
+        Veuillez vérifier le numéro de téléphone !
+      </p>
+  </div>
+</div>
+
+<!-- Popup Frais Installation -->
+<div id="modal-installation" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" style="text-align: center;border-radius: 10px;">
+      <button class="uk-modal-close-default" type="button" uk-close></button>
+      <div class="header-modal">
+        <h3 style="color: green">Ordre de transfert effectué</h3>
+      </div>
+      <div class="modal-container">
+        <table class="uk-table">
+          <tbody>
+              <tr class="pad-tb-5">
+                  <td class="tab1">Date valeur :</td>
+                  <td class="tab2">02/11/2019</td>
+              </tr>
+              <br><br>
+              <tr class="pad-tb-5">
+                  <td class="tab1">Montant :</td>
+                  <td class="tab2 black-color">500 EUR</td>
+              </tr>
+              <tr class="pad-tb-5">
+                  <td class="tab1">Montant en TND :</td>
+                  <td class="tab2 black-color">1.700 TND</td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+  </div>
+</div>
+
+
+<!-- Popup menu logout -->
+<div id="modal-logout" class="uk-flex-top" uk-modal>
+  <div style="border-radius: 10px;text-align: center;" class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" style="text-align: center;border-radius: 10px;">
+      <button class="uk-modal-close-default" type="button" uk-close></button>
+      <h5 style="color: red">Êtes-vous sûr de vouloir <br> vous déconnecter ?</h5>
+      <div class="uk-button-group">
+        <a >
+          <img src="../../assets/imgs/valider.svg" alt="">
+          Valider
+        </a>
+        <a >
+          <img src="../../assets/imgs/annuler.svg" alt="">
+          Annuler
+        </a>
+      </div>
+  </div>
+</div>
+
+<!--Popup contre valeur-->
+
+<div id="modal-contre-valeur" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" style="text-align: center;border-radius: 10px;">
+      <button class="uk-modal-close-default" type="button" uk-close></button>
+      <h5 style="color: green">Informations Contre Valeur </h5>
+      <div class="modal-container">
+        <table class="uk-table">
+          <tbody>
+              <tr class="pad-tb-5">
+                  <td class="tab1" style="padding: 16px 0px;">Montant devise :</td>
+                  <td class="tab2 black-color" id="mntDevise"></td>
+              </tr>
+              <tr class="pad-tb-5">
+                <td class="tab1" style="padding: 16px 0px;">Cours :</td>
+                <td class="tab2 black-color" id="VlrCours"></td>
+            </tr>
+              <tr class="pad-tb-5">
+                  <td class="tab1" style="padding: 16px 0px;">Contre Valeur :</td>
+                  <td class="tab2 black-color" id="mntCntreVlr"></td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="uk-button-group" style=" width: 50%;">
+        <a  (click)="goPaiementValidationTel()" style=" margin-right: 8%;">
+          <img src="../../assets/imgs/valider.svg" alt="" >
+          Valider
+        </a>
+        <a style="     margin-left: 8%;" (click)="closeModalContreValeur()">
+          <img src="../../assets/imgs/annuler.svg" alt="">
+          Annuler
+        </a>
+      </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<nav class="mobile-bottom-nav">
+  <div class="mobile-bottom-nav__item left-menu">
+    <a (click)="goCompte()" class="mobile-bottom-nav__item-content ">
+      <img src="../../assets/imgs/comptes.svg" alt="" style=" width: 23px; height: 23px; align-self: center;">
+      Mes comptes
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item home-menu">
+    <a (click)="goHome()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/home.svg" alt="">
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item right-menu">
+    <a (click)="goAide()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/aide.svg" alt="" style="width: 23px; height: 23px; align-self: center;">
+      Aide
+    </a>
+  </div>
+</nav>

@@ -1,0 +1,96 @@
+.ion-page {
+  background: #fff;
+}
+
+.login-form {
+  text-align: center;
+}
+
+.login-form .login-logo {
+  margin: 80px auto 40px auto;
+}
+
+.uk-padding {
+  padding: 0 30px;
+}
+
+.uk-input {
+  height: 50px;
+  border-radius: 50px;
+  text-align: center;
+  padding-left: 0 !important;
+}
+
+.uk-form-icon:not(.uk-form-icon-flip) ~ .uk-input {
+  padding-left: 0 !important;
+}
+
+.uk-stb {
+  background: #3659a2;
+  font-size: 18px;
+  font-weight: bold;
+  height: 50px;
+  border-radius: 50px;
+  color: #fff;
+}
+
+.login-text-first {
+  color: #9f9f9f;
+  font-size: 12px;
+  text-decoration: none !important;
+}
+
+.login-text-last {
+  color: #9f9f9f;
+  font-size: 9px;
+  text-decoration: none !important;
+}
+
+.login-text-first:hover,
+.login-text-last:hover {
+  text-decoration: none;
+  color: #9f9f9f;
+}
+
+.uk-modal-body {
+  padding: 60px 50px;
+  text-align: center;
+  border-radius: 10px;
+  color: #aa9e9e;
+}
+
+.danger-color {
+  color: #ff0000;
+}
+
+ion-slides {
+  margin-top: 20px;
+  height: 250px;
+}
+
+ion-slide {
+  padding: 0 30px;
+}
+
+.slide-zoom {
+  height: auto !important;
+  // hack to keep the digit vertically centered
+  line-height: initial !important;
+}
+page-login .black-color {
+  color: #000000 !important;
+}
+
+.uppdate1 {
+  // top: 110px;
+  padding-top: 140px;
+  // bottom: 10%;
+  // padding: 15px;
+  background: transparent;
+}
+// .imageClose {
+//     box-shadow: 0 8px 20px rgb(22 23 7);
+//     width: 35px;
+//     border-radius: 16px;
+//     float: right;
+// }

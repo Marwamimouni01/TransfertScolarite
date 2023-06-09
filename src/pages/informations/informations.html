@@ -1,0 +1,167 @@
+<div class="">
+
+  <div class="header">
+    <div class="nav">
+      <div class="row">
+        <a  class="slide-icon" (click)="backPara()"><img src="../../assets/imgs/back.svg" alt=""></a>
+        <ion-col size="8" class="nav">
+          <span>Informations personnelles</span>
+        </ion-col>
+      </div>
+    </div>
+    <div class="uk-margin uk-padding">
+      <p style="color: #fff">Saisissez vos informations <br> personnelles :</p>
+    </div>
+  </div>
+
+  <div class="information-area" style='height: 400px; overflow-y: scroll;margin: 0 20px'>
+    <div class=" scroll-content">
+      <div class="button-icon">
+        <img src="../../assets/imgs/blue-user.svg" class="ico-left" alt="" style="margin-right: 5px">
+        <input type="text" name="" id="mail" [(ngModel)]="mail" color="steelblue" placeholder="Email personnel" style="margin-left: 0;border: none">
+      </div>
+
+      <div class="button-icon">
+        <img src="../../assets/imgs/skype.svg" class="ico-left" alt="" style="margin-right: 5px">
+        <input type="text" name="" id="skype" [(ngModel)]="skype" color="steelblue" placeholder="ID Skype" style="border: none">
+      </div>
+
+      <div class="button-icon">
+        <img src="../../assets/imgs/facebook.svg" class="ico-left" alt="" style="margin-right: 5px">
+        <input type="text" name="" [(ngModel)]="facebook" id="facebook" color="steelblue" placeholder="ID Facebook" style="border: none">
+      </div>
+
+      <div class="button-icon">
+        <img src="../../assets/imgs/linkedin.svg" class="ico-left" alt="" style="margin-right: 5px">
+        <input type="text" name="" id="linkedin" [(ngModel)]="linkedin" color="steelblue" placeholder="ID LinkedIn" style="border: none">
+      </div>
+
+      <div class="button-icon">
+        <img src="../../assets/imgs/instagram.svg" class="ico-left" alt="" style="margin-right: 5px">
+        <input type="text" name="" [(ngModel)]="instagram" id="instagram" color="steelblue" placeholder="ID Instagram" style="border: none">
+      </div>
+      <div class="button-icon">
+        <img src="../../assets/imgs/whatsapp.svg" class="ico-left" alt="" style="margin-right: 5px">
+        <input type="tel" name="" [(ngModel)]="whatsapp" id="whatsapp" color="steelblue" placeholder="ID WhatsApp" style="border: none">
+      </div>
+      <div class="button-icon">
+        <img src="../../assets/imgs/viber.svg" class="ico-left" alt="" style="margin-right: 5px">
+        <input type="tel" name="" [(ngModel)]="viber" id="viber" color="steelblue" placeholder="ID Viber" style="border: none">
+      </div>
+      <br>
+      <p>Vérifier votre mot de passe avant de valider</p>
+      <div class="button-icon">
+        <img src="../../assets/imgs/pass-ico.svg" class="ico-left" alt="" style="margin-right: 5px">
+        <!-- <input type="text" name="" id="" [(ngModel)]="password" placeholder="Mot de passe"> -->
+        <input class="uk-input" [type]="getType()" placeholder="Mot de passe"[(ngModel)]="password" id="password" name="pwd" style="border: none">
+        <a href="#" class="info-eye uk-form-icon uk-form-icon-flip" (click)="toggleTextPassword()" style="position:relative !important;">
+          <img src="../../assets/imgs/show.svg" alt="">
+        </a>
+      </div>
+      <br><br>
+      <div class="uk-margin">
+        <ion-button style="margin-top: 20px;" class="uk-button uk-stb uk-width-1-1 uk-margin-small-bottom" (click)="go_Validation(telephone,mail,skype,facebook,instagram,viber,whatsapp,linkedin, '')">V<span style="text-transform: lowercase">alider</span></ion-button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup menu logout -->
+<div id="modal-logout" class="uk-flex-top" uk-modal>
+  <div style="border-radius: 10px;text-align: center;" class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+
+    <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #4993BC; border-radius: 22px;color: #4993BC;"></button>
+
+    <h5 style="color: red">Êtes-vous sûr de vouloir <br> vous déconnecter ?</h5>
+
+    <div class="uk-button-group">
+      <a href="">
+        <img src="../../assets/imgs/valider.svg" alt="">
+        Valider
+      </a>
+      <a href="">
+        <img src="../../assets/imgs/annuler.svg" alt="">
+        Annuler
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<!-- Popup validation des champs -->
+<div id="modal-valid" class="uk-flex-top" uk-modal>
+    <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+
+      <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #4993BC; border-radius: 22px;color: #4993BC;"></button>
+
+      <h5 style="color: red">Vos informations ont été modifiées <br> avec succès!</h5>
+
+      <div class="uk-button-group">
+          <a class="uk-modal-close-default" style="margin-right: 0;    position: initial;">
+          <img src="../../assets/imgs/valider.svg" alt="" >
+          Retour
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+
+<!-- Popup erreur -->
+<div id="modal-error" class="uk-flex-top" uk-modal>
+    <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+
+      <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #4993BC; border-radius: 22px;color: #4993BC;"></button>
+
+      <h5 style="color: red">La référence d'objet n'est pas définie  <br> à une instance d'un objet!</h5>
+
+      <div class="uk-button-group">
+          <a class="uk-modal-close-default" style="margin-right: 0;    position: initial;">
+          <img src="../../assets/imgs/valider.svg" alt="" >
+          Retour
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+
+<!-- Popup erreur mot de passe -->
+<div id="modal-error-pwd" class="uk-flex-top" uk-modal>
+    <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+      <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #4993BC; border-radius: 22px;color: #4993BC;"></button>
+      <h5 style="color: red">Votre identifiant et/ou mot de passe est incorrect!  <br> Vérifier vos identifiants de connexion!</h5>
+      <div class="uk-button-group">
+          <a class="uk-modal-close-default" style="margin-right: 0;    position: initial;">
+          <img src="../../assets/imgs/valider.svg" alt="" >
+          Retour
+        </a>
+      </div>
+    </div>
+  </div>
+
+<!-- Footer -->
+<nav class="mobile-bottom-nav">
+  <div class="mobile-bottom-nav__item left-menu">
+    <a (click)="goCompte()" class="mobile-bottom-nav__item-content ">
+      <img src="../../assets/imgs/comptes.svg" alt="" style=" width: 23px; height: 23px; align-self: center;">
+      Mes comptes
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item home-menu">
+    <a (click)="goHome()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/home.svg" alt="">
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item right-menu">
+    <a (click)="goAide()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/aide.svg" alt="" style="width: 23px; height: 23px; align-self: center;">
+      Aide
+    </a>
+  </div>
+</nav>
+<style>
+  ::placeholder {
+    color: steelblue;
+  }
+</style>

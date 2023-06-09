@@ -1,0 +1,62 @@
+<ion-menu side="start" menuId="mainMenu" contentId="mainContent" class="custom-menu">
+  <div class="custom-content">
+    <img src="../../assets/imgs/STB-white.svg" alt="">
+    <h4>DigiTransfert Scolarité</h4>
+    <ul class="custom-list">
+      <li *ngFor="let p of pages" (click)="'deconnexion' === p.component ?  ConfirmDeconnexion() : openPage(p)" [class.active]="checkActivePage(p)" class="custom-item">
+        <span class="custom-label">{{ p.title }}</span>
+      </li>
+    </ul>
+  </div>
+</ion-menu>
+
+<div id="modal_deconnexion" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" style="border-radius: 10px;text-align: center;">
+    <button class="uk-modal-close-default"  type="button" (click)="reset()" uk-close style="border: 1px solid #9eafb5; border-radius: 22px;"></button>
+    <h5 style="color: red">Êtes-vous sûr de vouloir <br> vous déconnecter ?</h5>
+    <div class="uk-button-group" style="padding-top: 23px;">
+      <a  (click)="goDeconnexion()" style="padding-right: 55px;">
+        <img src="../../assets/imgs/valider.svg" (click)="goDeconnexion()" >
+        Valider
+      </a>
+      <a  (click)="reset()">
+        <img src="../../assets/imgs/annuler.svg"  >
+        Annuler
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Authorization -2 -->
+<div id="modal-auth-failed1" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" style=" height: 247px; width: 323px;text-align: center;border-radius: 21px; color: #AA9E9E !important;">
+    <button class="uk-modal-close-default" style="border: 2px solid #4993BC !important;border-radius: 22px; color: #4993BC;" type="button" uk-close > </button>
+    <h3 style="color: red" style="font-weight: normal !important ; margin-left: -20px; font-size: 20px;   margin-right: -20px;    padding-bottom: 20px;  ">Informations !</h3>
+    <p style="    FONT-SIZE: medium !important; ">
+      Service momentanément indisponible. <br> Veuillez réessayer plus tard.
+    </p>
+  </div>
+</div>
+
+
+
+<div id="modal-tel-verif" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #9eafb5; border-radius: 22px;"></button>
+    <h5 style="color: red">Informations</h5>
+    <p>
+      Veuillez vérifier le numéro de téléphone
+    </p>
+  </div>
+</div>
+
+<!-- Popup modal-champs error -->
+<div id="modal-tel" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+    <button class="uk-modal-close-default" type="button" uk-close style="border: 1px solid #9eafb5; border-radius: 22px;"></button>
+    <h5 style="color: red">Informations</h5>
+    <p>
+      Veuillez vérifier le code de sécurité !
+    </p>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<svg id="instagram" xmlns="http://www.w3.org/2000/svg" width="20.275" height="20.275" viewBox="0 0 20.275 20.275">
+  <g id="Group_1798" data-name="Group 1798">
+    <g id="Group_1797" data-name="Group 1797">
+      <path id="Path_3359" data-name="Path 3359" d="M13.939,0h-7.6A6.337,6.337,0,0,0,0,6.336v7.6a6.337,6.337,0,0,0,6.336,6.336h7.6a6.337,6.337,0,0,0,6.336-6.336v-7.6A6.337,6.337,0,0,0,13.939,0Zm4.435,13.939a4.44,4.44,0,0,1-4.435,4.435h-7.6A4.44,4.44,0,0,1,1.9,13.939v-7.6A4.44,4.44,0,0,1,6.336,1.9h7.6a4.44,4.44,0,0,1,4.435,4.435Z" fill="#007fc2"/>
+      <rect id="Rectangle_3454" data-name="Rectangle 3454" width="18" height="18" rx="5" transform="translate(1 1)" fill="#fff"/>
+    </g>
+  </g>
+  <g id="Group_1802" data-name="Group 1802" transform="translate(14.911 4.013)">
+    <g id="Group_1801" data-name="Group 1801">
+      <circle id="Ellipse_88" data-name="Ellipse 88" cx="0.675" cy="0.675" r="0.675" fill="#007fc2"/>
+    </g>
+  </g>
+  <g id="Ellipse_89" data-name="Ellipse 89" transform="translate(6 6)" fill="#fff" stroke="#007fc2" stroke-width="1">
+    <circle cx="4" cy="4" r="4" stroke="none"/>
+    <circle cx="4" cy="4" r="3.5" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+<div class="header">
+  <div class="nav">
+    <div class="row" style="display: flex">
+      <ion-button slot="start" autoHide="false" (click)="backHome()">
+        <ion-icon  src="../../assets/imgs/back.svg"></ion-icon>
+      </ion-button>
+      <ion-col size="8" class="nav">
+        <span>Suivi Transaction</span>
+      </ion-col>
+    </div>
+  </div>
+  <div class="uk-margin uk-padding">
+      <div class="etat-order" style="padding-bottom: 0%;text-align: center;">
+        <div class="etat" style="margin-top: 10% !important;margin-left: -1%; ">
+          <div class="unreachedLegend inline-flex" style="color: white">
+          <div></div> Non atteinte
+        </div>
+
+        <div class="pendingLegend inline-flex" style="color: white">
+          <div></div> En cours
+        </div>
+
+        <div class="completedLegend inline-flex" style="color: white">
+          <div></div> Traitée
+        </div>
+
+        <div class="otherStatusLegend inline-flex" style="color: white">
+          <div></div> Suspendue
+        </div>
+
+      </div>
+    </div>
+</div>
+</div>
+
+<div class="" style="padding-bottom: 100px;">
+  <timeline id="timeline" endIcon="checkmark-done-outline" endIconUnreached="close-outline" [operationCompleted]="operationCompleted.toString()" *ngIf="trackerInfo.list_noeuds?.length > 0">
+    <ion-grid style="padding-bottom: 0">
+      <ion-row>
+        <timeline-item *ngFor="let item of NodesC; let i = index" style="width: 100%">
+          <ion-row>
+            <ion-col size="4" style="border-right: 15px solid grey"></ion-col>
+            <ion-col size="1" *ngIf="(item.status === 'Rejeté' || item.status === 'Annulé')" class="center-text">
+              <img src="../../assets/imgs/arrowRED1.png" class="animated fadeInUp delay-0s infinite" style="width:25px" alt="">
+              <br>
+              <img src="../../assets/imgs/arrowRED3.png" class="animated fadeInUp delay-0s infinite" style="width:20px" alt="">
+              <br>
+              <img src="../../assets/imgs/arrowRED2.png" class="animated fadeInUp delay-0s infinite" style="width:15px" alt="">
+            </ion-col>
+            <ion-col size="7" *ngIf="!isBenef && i === longeur && !isRejected" class="center-text">
+              <img src="../../assets/imgs/arrow-1.png" class="animated fadeInDown delay-0s infinite" style="width:15px" alt="">
+              <br>
+              <img src="../../assets/imgs/arrow-2.png" class="animated fadeInDown delay-0s infinite" style="width:20px" alt="">
+              <br>
+              <img src="../../assets/imgs/arrow-3.png" class="animated fadeInDown delay-0s infinite" style="width:25px" alt="">
+            </ion-col>
+          </ion-row>
+          <ion-row class="height-120">
+            <ion-col size="4" class="align-center" style="border-right: 15px solid grey">
+              <span *ngIf="item.date_in !== null && !item.date_in.toString().includes('0001')">
+                <ion-icon name="enter-outline" class="ion-icon-2"></ion-icon>
+                <timeline-time [time]="item.date_in" [statusCode]="item.statusCode" [otherBank]="item.refNoeud !== 'STBKTNTTXXX'"></timeline-time>
+              </span>
+                <span *ngIf="item.date_out !== null && !item.date_out.toString().includes('0001')">
+                <ion-icon name="exit-outline" class="ion-icon-2"></ion-icon>
+                <timeline-time [time]="item.date_out" [statusCode]="item.statusCode" [otherBank]="item.refNoeud !== 'STBKTNTTXXX'"></timeline-time>
+              </span>
+            </ion-col>
+            <ion-col size="1" class="align-auto">
+              <ion-icon *ngIf="item.statusCode === 2 || item.statusCode === 3" class="completed" name="checkmark-outline"></ion-icon>
+              <ion-icon *ngIf="item.statusCode === 4" class="otherStatus" name="close-outline"></ion-icon>
+              <ion-icon *ngIf="item.statusCode === 1" class="pending" name="pause-outline"></ion-icon>
+              <ion-icon *ngIf="item.statusCode === 0" class="unreached" name="time-outline"></ion-icon>
+            </ion-col>
+            <ion-col size="7" class="align-center">
+              <ion-card style="overflow-x: scroll; overflow-y: scroll; border-radius: 10px; margin: 0">
+
+                <ion-card-header text-wrap *ngIf="item.statusCode === 2 || item.statusCode === 3" class="completedFont" style="font-size: small; padding: 10px !important; display: inline-block !important;">
+                  <ion-icon style="margin-right: 5px" class="ion-icon-3" name="home-outline"></ion-icon>{{item.libLongNoeud}}
+                </ion-card-header>
+                <ion-card-header text-wrap *ngIf="item.statusCode === 1" class="pendingFont" style="font-size: small; padding: 10px !important; display: inline-block !important;">
+                  <ion-icon style="margin-right: 5px" class="ion-icon-3" name="home-outline"></ion-icon>{{item.libLongNoeud}}
+                </ion-card-header>
+                <ion-card-header text-wrap *ngIf="item.statusCode === 0" class="unreachedFont" style="font-size: small; padding: 10px !important; display: inline-block !important;">
+                  <ion-icon style="margin-right: 5px" class="ion-icon-3" name="home-outline"></ion-icon>{{item.libLongNoeud}}
+                </ion-card-header>
+                <ion-card-header text-wrap *ngIf="item.statusCode === 4" class="otherStatusFont" style="font-size: small; padding: 10px !important; display: inline-block !important;">
+                  <ion-icon style="margin-right: 5px" class="ion-icon-3" name="home-outline"></ion-icon>{{item.libLongNoeud}}
+                </ion-card-header>
+                <ion-card-content style="font-size: small;padding: 10px !important; display: inline-block !important;">
+                  <ion-grid>
+                    <ion-row>
+                      <b>BIC:</b>&nbsp;{{item.refNoeud}}
+                    </ion-row>
+                    <ion-row *ngIf="item.refNoeud === 'STBKTNTTXXX'">
+                      <b>Montant transmis:</b>&nbsp; {{trackerInfo.montantInitialDebite}}
+                    </ion-row>
+                    <ion-row *ngIf="item.statusCode === 3">
+                      <b>Montant reçu:</b>&nbsp;{{trackerInfo.montantFinalCredite}}
+                    </ion-row>
+                  </ion-grid>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </timeline-item>
+      </ion-row>
+    </ion-grid>
+  </timeline>
+</div>
+
+
+<!-- Footer -->
+<nav class="mobile-bottom-nav">
+  <div class="mobile-bottom-nav__item left-menu">
+    <a (click)="goCompte()" class="mobile-bottom-nav__item-content ">
+      <img src="../../assets/imgs/comptes.svg" alt="" style=" width: 23px; height: 23px; align-self: center;">
+      Mes comptes
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item home-menu">
+    <a (click)="goHome()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/home.svg" alt="">
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item right-menu">
+    <a (click)="goAide()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/aide.svg" alt="" style="width: 23px; height: 23px; align-self: center;">
+      Aide
+    </a>
+  </div>
+</nav>

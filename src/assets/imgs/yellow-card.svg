@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="266.863" height="142.327" viewBox="0 0 266.863 142.327">
+  <defs>
+    <filter id="BASE" x="12.965" y="13.33" width="42.928" height="34.446" filterUnits="userSpaceOnUse">
+      <feOffset dx="0.5" dy="0.866" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feFlood flood-color="#000101" flood-opacity="0.149"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ffe041"/>
+      <stop offset="1" stop-color="#cba56c"/>
+    </linearGradient>
+    <clipPath id="clip-path">
+      <path id="Union_5" data-name="Union 5" d="M8,142.327a8,8,0,0,1-8-8V8A8,8,0,0,1,8,0H258.863a8,8,0,0,1,8,8V134.327a8,8,0,0,1-8,8Z" fill="none"/>
+    </clipPath>
+    <filter id="BASE-2" x="12.944" y="13.31" width="42.887" height="34.415" filterUnits="userSpaceOnUse">
+      <feOffset dx="0.5" dy="0.866" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="1.5" result="blur-2"/>
+      <feFlood flood-color="#000101" flood-opacity="0.149"/>
+      <feComposite operator="in" in2="blur-2"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="yellow-card" transform="translate(0 0)">
+    <g id="yellow-card-2" data-name="yellow-card" transform="translate(0 0)">
+      <g id="PUCE" transform="translate(16.965 16.964)">
+        <g transform="matrix(1, 0, 0, 1, -16.96, -16.96)" filter="url(#BASE)">
+          <path id="BASE-3" data-name="BASE" d="M54.812,186h24.3a4.7,4.7,0,0,1,4.813,4.585v16.276a4.7,4.7,0,0,1-4.813,4.585h-24.3A4.7,4.7,0,0,1,50,206.861V190.585A4.7,4.7,0,0,1,54.812,186Z" transform="translate(-33.04 -169.04)" fill="#c5a374"/>
+        </g>
+        <rect id="Op_component_1" data-name="Op component 1" width="11.875" height="1.696" transform="translate(22.053 15.285)" fill="#7b6552"/>
+        <rect id="Op_component_2" data-name="Op component 2" width="11.875" height="1.696" transform="translate(22.053 8.474)" fill="#7b6552"/>
+        <rect id="Op_component_3" data-name="Op component 3" width="10.187" height="20.357" rx="5.094" transform="translate(11.866 2.536)" fill="#c5a374" stroke="#917760" stroke-width="1"/>
+        <rect id="Op_component_4" data-name="Op component 4" width="11.875" height="1.696" transform="translate(0 15.285)" fill="#7b6552"/>
+        <rect id="Op_component_5" data-name="Op component 5" width="11.875" height="1.696" transform="translate(0 8.474)" fill="#7b6552"/>
+      </g>
+      <g id="BG">
+        <g id="BASE-4" data-name="BASE">
+          <g id="BASE-5" data-name="BASE" transform="translate(0 0)">
+            <rect id="BASE-6" data-name="BASE" width="266.862" height="142.326" rx="8" fill="url(#linear-gradient)"/>
+          </g>
+          <g id="Clip" clip-path="url(#clip-path)">
+            <path id="_2" data-name="2" d="M296.862,261.5S282.971,234,261.737,234c-25.624,0-33.933,49.365-57.446,49.365-14.922,0-34.329-35.028-53.277-35.028-22.012,0-30.987,8.147-52.5,17.367C54.924,284.391,30,258.751,30,258.751v59.967H296.778Z" transform="translate(-30 -176.391)" fill="rgba(0,0,0,0.1)"/>
+            <path id="_1" data-name="1" d="M296.862,297.75S282.971,284,261.737,284c-25.624,0-33.933,24.682-57.446,24.682-14.922,0-34.329-17.514-53.277-17.514-22.012,0-30.987,4.073-52.5,8.684C54.924,309.2,30,296.375,30,296.375v29.984H296.778Z" transform="translate(-30 -184.032)" fill="rgba(0,0,0,0.1)"/>
+          </g>
+        </g>
+        <image id="NoPath_-_Copy_2_" data-name="NoPath - Copy (2)" width="113.571" height="27.797" transform="translate(136.501 14.378)" xlink:href="yellow-card-image.png"/>
+      </g>
+      <g id="Group_1809" data-name="Group 1809" transform="translate(16.023 57.368)">
+        <rect id="Rectangle_2" data-name="Rectangle 2" width="51.414" height="22.254" transform="translate(179.565 36.817)" fill="#fff"/>
+        <g id="visa_2_" data-name="visa (2)" transform="translate(182.037 40.783)">
+          <g id="Group_312" data-name="Group 312" transform="translate(4.288 0)">
+            <g id="Group_311" data-name="Group 311">
+              <path id="Path_755" data-name="Path 755" d="M41.733,100.23l-2.3,14.333h3.682l2.3-14.333Zm11.1,5.839c-1.287-.635-2.075-1.064-2.075-1.714.016-.591.667-1.2,2.121-1.2a6.406,6.406,0,0,1,2.742.531l.334.149.5-3a9.292,9.292,0,0,0-3.3-.591c-3.636,0-6.2,1.89-6.212,4.594-.03,2,1.833,3.1,3.227,3.766,1.424.681,1.909,1.123,1.909,1.728-.016.929-1.152,1.358-2.211,1.358a7.487,7.487,0,0,1-3.455-.739l-.485-.221-.515,3.117a11.5,11.5,0,0,0,4.106.74c3.864,0,6.378-1.862,6.409-4.743C55.943,108.269,54.96,107.058,52.838,106.069ZM65.9,100.274H63.051a1.824,1.824,0,0,0-1.925,1.153l-5.469,13.136h3.864l1.064-2.844h4.323l.552,2.855h3.408Zm-4.242,8.575c.075.007,1.483-4.643,1.483-4.643l1.122,4.643Zm-25.3-8.619-3.607,9.738-.393-1.92a10.7,10.7,0,0,0-5.091-5.82l3.3,12.321h3.9l5.788-14.317h-3.9Z" transform="translate(-27.262 -100.23)" fill="#404b75"/>
+            </g>
+          </g>
+          <path id="Path_756" data-name="Path 756" d="M8.166,102.094a2.4,2.4,0,0,0-2.4-1.846H.059L0,100.513c4.456,1.1,8.2,4.479,9.41,7.659Z" transform="translate(0 -100.245)" fill="#404b75"/>
+        </g>
+        <text id="Electron" transform="translate(200.285 64.605)" fill="#fff" font-size="4" font-family="SegoeUI, Segoe UI" opacity="0.66"><tspan x="0" y="0">Electron</tspan></text>
+      </g>
+      <g id="PUCE-2" data-name="PUCE" transform="translate(16.944 16.944)">
+        <g transform="matrix(1, 0, 0, 1, -16.94, -16.94)" filter="url(#BASE-2)">
+          <path id="BASE-7" data-name="BASE" d="M54.807,186H79.08a4.7,4.7,0,0,1,4.807,4.579v16.257a4.7,4.7,0,0,1-4.807,4.579H54.807A4.7,4.7,0,0,1,50,206.836V190.579A4.7,4.7,0,0,1,54.807,186Z" transform="translate(-33.06 -169.06)" fill="#c5a374"/>
+        </g>
+        <rect id="Op_component_1-2" data-name="Op component 1" width="11.861" height="1.694" transform="translate(22.027 15.266)" fill="#7b6552"/>
+        <rect id="Op_component_2-2" data-name="Op component 2" width="11.861" height="1.694" transform="translate(22.027 8.463)" fill="#7b6552"/>
+        <rect id="Op_component_3-2" data-name="Op component 3" width="10.175" height="20.332" rx="5.087" transform="translate(11.852 2.533)" fill="#c5a374" stroke="#917760" stroke-width="1"/>
+        <rect id="Op_component_4-2" data-name="Op component 4" width="11.861" height="1.694" transform="translate(0 15.266)" fill="#7b6552"/>
+        <rect id="Op_component_5-2" data-name="Op component 5" width="11.861" height="1.694" transform="translate(0 8.463)" fill="#7b6552"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,124 @@
+<script src="https://code.highcharts.com/highcharts.js"></script>
+<script src="https://code.highcharts.com/modules/timeline.js"></script>
+<script src="https://code.highcharts.com/modules/exporting.js"></script>
+<script src="https://code.highcharts.com/modules/accessibility.js"></script>
+
+<!-- <div class=""> -->
+  <!-- <div class="header">
+    <div class="nav">
+      <div class="row">
+        <a icon-only class="slide-icon" (click)="goBack()"><img src="../../assets/imgs/back.svg" width="" alt=""></a>
+        <span>Détails dossier </span>
+      </div>
+
+    </div> -->
+    <!-- <div  Class="timeline" style="height: 600px; overflow-y: scroll;padding-bottom: 80%;"> -->
+<!-- <div class="" style="padding-bottom:50px!important ;"> -->
+  <!-- <div  [ngClass]="{'timeline2':nbrNoeud==4,'timeline1':nbrNoeud==3,'timeline':nbrNoeud==2,'timeline4':nbrNoeud==1,'timeline3':nbrNoeud!=2 && nbrNoeud!=3 && nbrNoeud!=4 && nbrNoeud!=1}" style=" overflow-y: scroll;">  -->
+    <div  class="timeline" style=" overflow-y: scroll;max-height:600px;height: auto !important; ;padding-bottom: 80%!important;">
+    <ng-content></ng-content>
+    <timeline-item>
+      <ion-grid *ngIf="operationCompleted" style="margin-bottom: 100px; padding-top: 0">
+        <ion-row style="text-align: center;">
+          <!-- <ion-col col-3>
+            </ion-col> -->
+          <!-- <ion-col col-2 style="margin-top: 5%;">
+             <ion-icon class="completed" style="margin: 0% 0% -8% 8%; border-width: 0px !important; border-radius: 50% !important;"  [name]="endIcon"></ion-icon> -->
+          <!-- </ion-col>  -->
+          <ion-col col-12 style="padding-top: 0">
+            <ion-card style="overflow-x: scroll; overflow-y: scroll; border-radius: 8px;background: #4caf50; margin-top: 0; margin: 0">
+              <!-- <ion-card-header text-wrap class="completedFont" style="font-size: 75%;padding: 10px;font-size: 15px;"> -->
+                <ion-card-header text-wrap class="" style="font-size: 75%;padding: 10px; display: inline-block; font-size: 15px;color: #ffffff  !important;    text-align: center;">
+
+                <!-- <ion-icon class="ion-icon-3" name="done-all"></ion-icon> -->
+              Le compte de {{BENEFICIAIRE}} est crédité
+
+              </ion-card-header>
+              <ion-card-content>
+
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+
+
+      </ion-grid >
+
+      <ion-grid *ngIf="!operationCompleted && !isRejected" style="margin-bottom: 100px;">
+        <ion-row>
+          <ion-col >
+
+
+
+      </ion-col>
+      <ion-col >
+
+
+
+  </ion-col>
+
+  <ion-col >
+
+
+  </ion-col>
+  <ion-row></ion-row>
+  <ion-row></ion-row>
+        </ion-row>
+
+
+
+        <ion-row>
+          <!-- <ion-col col-3>
+            </ion-col> -->
+          <!-- <ion-col col-2  style="margin-top: 5%;">
+          </ion-col> -->
+
+          <ion-col col-12>
+            <ion-card style="overflow-x: scroll; overflow-y: scroll;    border-radius: 8px;    background: #adb7bd; ">
+              <ion-card-header text-wrap class="" style="font-size: 75%;padding: 10px;color: #ffffff;font-size: 15px;     text-align: center;">
+                <!-- <ion-icon class="ion-icon-3" name=""></ion-icon> -->
+                Le compte de {{BENEFICIAIRE}} n'est pas encore crédité.
+              </ion-card-header>
+              <ion-card-content>
+
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+
+      </ion-grid>
+
+
+
+   <ion-grid *ngIf="!operationCompleted && isRejected" style="margin-bottom: 100px;">
+
+        <ion-row>
+          <!-- <ion-col col-3>
+            </ion-col>
+          <ion-col col-2  style="margin-top: 5%;">
+             <ion-icon class="unreached" style="margin: 0% 0% -8% 8%; border-width: 0px !important; border-radius: 50% !important;" [name]="endIconUnreached"></ion-icon> -->
+          <!-- </ion-col> -->
+
+          <ion-col col-12>
+            <ion-card style="overflow-x: scroll; overflow-y: scroll;     border-radius: 8px ;background: #adb7bd;">
+              <ion-card-header text-wrap class="header"  style="font-size: 75%;padding: 10px;color: #ffffff;font-size: 15px;     text-align: center;">
+                <!-- <ion-icon class="ion-icon-3" name=""></ion-icon> -->
+                Le compte de {{BENEFICIAIRE}} n'a pas été crédité.
+              </ion-card-header>
+              <ion-card-content>
+
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+
+      </ion-grid>
+
+
+    </timeline-item>
+
+  </div>
+
+<!-- </div> -->
+
+

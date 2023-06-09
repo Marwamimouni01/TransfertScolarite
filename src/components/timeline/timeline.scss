@@ -1,0 +1,3364 @@
+
+.timeline {
+    margin: 30px 0 0 0;
+    padding: 0;
+    padding-bottom: 50% !important;
+    position: relative;
+&:before {
+      content: '';
+      position: absolute;
+      top: 4%;
+    //  bottom: 44% !important;
+
+      // left: 29%;
+      left:34%;
+      //left:10%;
+
+      width: 10px;
+      background: #bec9cf;
+      //margin-left: -10px;
+      height: var(--height) !important;
+    }
+
+
+
+
+    timeline-item {
+      width: 100%;
+      position: relative;
+      display: inline-block;
+      timeline-time {
+        display: block;
+        //width: 50%;
+        padding-right: 50px;
+        position: absolute;
+        span {
+          display: block;
+          text-align: right;
+          &:last-child {
+            font-size: 1.2em;
+            //color: #3594cb;
+            color: #4caf50;
+            height: 100%;
+            //border-radius: 10%
+
+          }
+        }
+        .completedFont{
+          font-size: 22px;
+          font-weight: 500;
+          color: #4caf50 !important;
+
+        }
+        .pendingFont{
+          font-size: 22px;
+          font-weight: 500;
+          //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+          color: #4caf50 !important;
+          //color: #659bec !important;
+        }
+        .unreachedFont{
+          font-size: 22px;
+          font-weight: 500;
+          color: #fff !important;
+
+        }
+      }
+      /* Right content */
+      ion-card {
+        margin-left: 0% !important;
+        width: 75% !important;
+        position: relative;
+        overflow-y: scroll;
+          overflow-x: scroll;
+        ion-icon {
+            width: 10px;
+            height: 10px;
+            font-size: 1.8rem !important;
+            padding: 0px 0 0 10px;
+            //position: absolute;
+            //color: #fff;
+            //background: #46a4da;
+            border-radius: 50%;
+            border-left-color: #bec9cf;
+        //border-left-color: #afdcf8;////
+            text-align: center;
+            //left: 20%;
+            top: 0;
+            //margin: 0 0 0 -25px;
+            //line-height: 40px;
+
+            // &:after {
+            //   left: 48px;
+            //   top: 10px;
+            //   border: solid transparent;
+            //   content: " ";
+            //   height: -3px;
+            //   width: 10px;
+            //   position: absolute;
+            //   pointer-events: none;
+            //   border-left-color: #bec9cf;
+            //   border-width: 10px;
+            //   top: 15px;
+            //   }
+              .completed{
+                background: #4caf50 !important;
+                color: #F1F1F1 !important;
+              }
+              .pending{
+                background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+                // background: #659bec !important;
+                color: #F1F1F1 !important;
+              }
+              .unreached{
+                background: #adb7bd !important;
+                color: #F1F1F1 !important;
+              }
+          }
+      }
+      ion-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 1.4em;
+        //position: absolute;
+        color: #fff;
+        background: #46a4da;
+        border-radius: 50%;
+        border-left-color: #bec9cf;
+        text-align: center;
+        left: 20%;
+        top: 0;
+        margin: 0 0 0 10%;
+        line-height: 29px;
+        // &:after {
+        //   left: 40%;
+        //   top: 10px;
+        //   border: solid transparent;
+        //   content: " ";
+        //   height: -3px;
+        //   width: 10px;
+        //   position: absolute;
+        //   pointer-events: none;
+        //   border-left-color: #bec9cf;
+        //   border-width: 10px;
+        //   top: 15px;
+        //   z-index: -1;
+        //   }
+          .completed{
+            background: #4caf50 !important;
+            color: #F1F1F1 !important;
+          }
+          .pending{
+            background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+            // background: #659bec !important;
+            color: #F1F1F1 !important;
+          }
+          .unreached{
+            background: #adb7bd !important;
+            color: #F1F1F1 !important;
+          }
+      }
+
+        &:last-child{
+          width: 100%;
+          height: 100%;
+          //background-color: white;
+
+          // ion-icon{
+          //  border-radius: 10% !important;
+
+          //   box-shadow: none;
+          //   &:after{
+          //     //border-width: 0;
+
+          //       left: 46px;
+          //       border: solid transparent;
+          //       content: " ";
+          //       height: 0;
+          //       width: 0;
+          //       //position: absolute;
+          //       pointer-events: none;
+          //       border-left-color: #afdcf8;
+          //       border-width: 0px;
+          //       top: 10px;
+
+          //   }
+          // }
+          .completed{
+            background: #4caf50 !important;
+            color: #F1F1F1 !important;
+          }
+          .pending{
+            background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+            // background: #659bec !important;
+            color: #F1F1F1 !important;
+          }
+          .unreached{
+            background: #adb7bd !important;
+            color: #F1F1F1 !important;
+          }
+
+        }
+    }
+
+
+
+
+
+    @media screen and (max-width: map-get($grid-breakpoints,'lg')){
+      timeline-item{
+        width: 100%;
+        timeline-time{
+          font-size: 1.6em;
+         // width: 50%
+         .completedFont{
+          font-size: 22px;
+          font-weight: 500;
+          color: #4caf50 !important;
+
+        }
+        .pendingFont{
+          font-size: 22px;
+          font-weight: 500;
+          //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+          color: #5ccc60 !important;
+          //color: #659bec !important;
+        }
+        .unreachedFont{
+          font-size: 22px;
+          font-weight: 500;
+          color: #fff !important;
+
+        }
+        }
+
+      }
+    }
+    @media screen and (max-width: map-get($grid-breakpoints,'md')){
+      &:before{
+
+       // left: 31%;
+        left: 33%;
+        content: '';
+        position: absolute;
+        top: 4%;
+        bottom: 30%;
+        width: 10px;
+        background: #bec9cf;
+        //left: 20%;
+        margin-left: -10px;
+        height: var(--height) !important;
+      }
+      timeline-item{
+        width: 100%;
+        ion-card{
+          margin-left: 0% !important;
+          overflow-y: scroll;
+          overflow-x: scroll;
+          ion-icon{
+            font-size: 1.8rem !important;
+            padding: 0px 0 0 10px;
+          }
+        }
+        ion-icon{
+          //left: 10%;
+          .completed{
+            background: #4caf50 !important;
+            color: #F1F1F1 !important;
+          }
+          .pending{
+            background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+            // background: #659bec !important;
+            color: #F1F1F1 !important;
+          }
+          .unreached{
+            background: #adb7bd !important;
+            color: #F1F1F1 !important;
+          }
+        }
+
+        timeline-time{
+          font-size: 0.8em;
+          //width: 50%;
+          left: 5%;
+          position: relative;
+          span{
+            text-align: left;
+          }
+          .completedFont{
+            font-size: 22px;
+            font-weight: 500;
+            color: #4caf50 !important;
+
+          }
+          .pendingFont{
+            font-size: 22px;
+            font-weight: 500;
+            //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+            color: #5ccc60 !important;
+            //color: #659bec !important;
+          }
+          .unreachedFont{
+            font-size: 22px;
+            font-weight: 500;
+            color: #fff !important;
+
+          }
+        }
+      }
+    }
+    @media screen and (max-width: map-get($grid-breakpoints, 'sm' )){
+      &:before{
+        //display: none;
+        content: '';
+        position: absolute;
+        top: 4%;
+        bottom: 30%;
+        //left: 35%;
+        left: 33%;
+        width: 10px;
+        border-left-color: #bec9cf;
+        //border-left-color: #afdcf8;////
+        background: #bec9cf;
+        height: var(--height) !important;
+        //margin-left: -10px;
+      }
+      timeline-item{
+        width: 100%;
+        &:last-child{
+          height: 100%;
+          //border-radius: 10% !important;
+
+        }
+        ion-icon{
+          //position: relative;
+          //float: left;
+          left: auto;
+          margin: 0% 0% 0 8%;
+          // &:after{
+          //   left: 77%;
+          //   top: 10px;
+          //   border: solid transparent;
+          //   content: " ";
+          //   height: -3px;
+          //   width: 10px;
+          //   position: absolute;
+          //   pointer-events: none;
+          //   border-left-color: #bec9cf;
+          //   border-width: 10px;
+          //   top: 15px;
+          //   z-index: -1;
+          //   //border-left-color: transparent;
+          //   //border-left-color: #afdcf8;////
+          // }
+          .completed{
+            background: #4caf50 !important;
+            color: #F1F1F1 !important;
+          }
+          .pending{
+            background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+            // background: #659bec !important;
+            color: #F1F1F1 !important;
+          }
+          .unreached{
+            background: #adb7bd !important;
+            color: #F1F1F1 !important;
+          }
+        }
+
+        timeline-time{
+         // width: 50%;
+          position: relative;
+          padding: 0 0 0 0;
+          //left: 20px;
+          span{
+            text-align: left;
+          }
+          .completedFont{
+            font-size: 22px;
+            font-weight: 500;
+            color: #4caf50 !important;
+
+          }
+          .pendingFont{
+            font-size: 22px;
+            font-weight: 500;
+            //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+            color: #5ccc60 !important;
+            //color: #659bec !important;
+          }
+          .unreachedFont{
+            font-size: 22px;
+            font-weight: 500;
+            color: #fff !important;
+
+          }
+        }
+        ion-card{
+          width: calc(100% - 20px) !important;
+          margin-left: 0% !important;
+          overflow-y: scroll;
+          overflow-x: scroll;
+          ion-icon{
+            //position: relative;
+            //float: left;
+            left: auto;
+            margin: 0% 0% 0 0%;
+            color:none !important;
+            background: none;
+            border-radius: 50%;
+            border-left-color: #bec9cf;
+            font-size: 1.8rem !important;
+            padding: 0px 0 0 10px;
+
+            .completed{
+              background: #4caf50 !important;
+              color: #F1F1F1 !important;
+            }
+            .pending{
+              background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+              // background: #659bec !important;
+              color: #F1F1F1 !important;
+            }
+            .unreached{
+              background: #adb7bd !important;
+              color: #F1F1F1 !important;
+            }
+          }
+        }
+      }
+    }
+
+
+
+    // .timeline timeline-item ion-icon .completed{
+    //   background: #4caf50 !important;
+    //   color: #F1F1F1 !important;
+    // }
+    // .timeline timeline-item ion-icon .pending{
+    //   background: #659bec !important;
+    //   color: #F1F1F1 !important;
+    // }
+    // .timeline timeline-item ion-icon .unreached{
+    //   background: #adb7bd !important;
+    //   color: #F1F1F1 !important;
+    // }
+        ///////////////////////////////
+
+        // body{
+        //   background: #F1F1F1;
+        // }
+
+        // .container{
+        //   width: 1200px;
+        //   margin: 200px auto;
+        // }
+
+        // .timeline{
+        //   counter-reset: year 2013;
+        //   position: relative;
+        // }
+
+        // .timeline li{
+        //   list-style: none;
+        //   float: left;
+        //   width: 33.3333%;
+        //   position: relative;
+        //   text-align: center;
+        //   text-transform: uppercase;
+        //   font-family: 'Dosis', sans-serif;
+        // }
+
+        // ul:nth-child(1){
+        //   color: #4caf50;
+        // }
+
+        // .timeline ion-icon:before{
+        //   counter-increment: year;
+        //   content: counter(year);
+        //   width: 50px;
+        //   height: 50px;
+        //   border: 3px solid #4caf50;
+        //   border-radius: 50%;
+        //   display: block;
+        //   text-align: center;
+        //   line-height: 50px;
+        //   margin: 0 auto 10px auto;
+        //   background: #F1F1F1;
+        //   color: #000;
+        //   transition: all ease-in-out .3s;
+        //   cursor: pointer;
+        // }
+
+        // .timeline ion-icon:after{
+        //   content: "";
+        //   position: absolute;
+        //   width: 100%;
+        //   height: 1px;
+        //   background-color: grey;
+        //   top: 25px;
+        //   left: -50%;
+        //   z-index: -999;
+        //   transition: all ease-in-out .3s;
+        // }
+
+        // .timeline ion-icon:first-child:after{
+        //   content: none;
+        // }
+        // .timeline ion-icon.active{
+        //   color: #555555;
+        // }
+        // .timeline ion-icon.active:before{
+        //   background: #4caf50;
+        //   color: #F1F1F1;
+        // }
+
+        // .timeline ion-icon.active + ion-icon:after{
+        //   background: #4caf50;
+        // }
+
+
+
+        ////////////////////////////
+  }
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////@at-root
+
+
+
+
+// .timeline {
+//   margin: 30px 0 0 0;
+//   padding: 0;
+//   padding-bottom: 50% !important;
+//   position: relative;
+// &:before {
+//     content: '';
+//     position: absolute;
+//     top: 4%;
+//     //bottom: 30%;
+//     left: 112px !important;
+//     width: 10px;
+//     background: #bec9cf;
+//     //margin-left: -10px;
+//     height: var(--height) !important;
+//   }
+//   timeline-item {
+//     width: 100%;
+//     position: relative;
+//     display: inline-block;
+//     timeline-time {
+//       display: block;
+//       //width: 50%;
+//       padding-right: 0%; ////////////////
+//       position: absolute;
+//       span {
+//         display: block;
+//         text-align: right;
+//         &:last-child {
+//           font-size: 1.2rem;
+//           //color: #3594cb;
+//           color: #4caf50;
+//           height: 100%;
+//           //border-radius: 22px !important;
+
+//         }
+//       }
+//       .completedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #4caf50 !important;
+
+//       }
+//       .pendingFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//         color: #4caf50 !important;
+//         //color: #659bec !important;
+//       }
+//       .unreachedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #fff !important;
+
+//       }
+//       .otherStatusFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #c00606 !important;
+
+//       }
+//     }
+//     /* Right content */
+//     ion-card {
+//       margin-left: 0% !important;
+//       width: 75% !important;
+//       position: relative;
+//       overflow-y: scroll;
+//         overflow-x: scroll;
+//       ion-icon {
+//           width: 10px;
+//           height: 10px;
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//           //position: absolute;
+//           //color: #fff;
+//           //background: #46a4da;
+//           border-radius: 50% !important;
+//           border-left-color: #bec9cf;
+//       //border-left-color: #afdcf8;////
+//           text-align: center;
+//           //left: 20%;
+//           top: 0;
+//           //margin: 0 0 0 -25px;
+//           //line-height: 40px;
+//           // &:after {
+//           //   left: 48px;
+//           //   top: 10px;
+//           //   border: solid transparent;
+//           //   content: " ";
+//           //   height: -3px;
+//           //   width: 10px;
+//           //   position: absolute;
+//           //   pointer-events: none;
+//           //   border-left-color: #bec9cf;
+//           //   border-width: 10px;
+//           //   top: 15px;
+//           //   }
+//             .completed{
+//               background: #4caf50 !important;
+//               color: #F1F1F1 !important;
+//             }
+//             .pending{
+//               //background: #659bec !important;
+//               background: linear-gradient(to bottom, #63e061, #adb7bd) !important;
+//               color: #F1F1F1 !important;
+//             }
+//             .unreached{
+//               background: #adb7bd !important;
+//               //background: #969da2 !important;
+//               color: #F1F1F1 !important;
+//             }
+//         }
+//         &:last-child{
+//           .operationCompleted{
+//             background: #4caf50 !important;
+//             color: #F1F1F1 !important;
+//             border-radius: 22px !important;
+//             padding: 2%;
+//           }
+//           // .pending{
+//           //   //background: #659bec !important;
+//           //   background: linear-gradient(to bottom, #63e061, #adb7bd) !important;
+//           //   color: #F1F1F1 !important;
+//           // padding: 2%;
+//           // }
+//           .unreached{
+//             background: #adb7bd !important;
+//             //background: #969da2 !important;
+//             color: #F1F1F1 !important;
+//             border-radius: 22px !important;
+//             padding: 2%;
+//           }
+//           .otherStatus{ // rejeté ou annulé seulement
+//             background: #fb0808b8 !important;
+//             color: #F1F1F1 !important;
+//             border-radius: 22px !important;
+//             padding: 2%;
+//           }
+//         }
+//     }
+//     ion-icon {
+//       width: 28px;
+//       height: 28px;
+//       font-size: 1.2em;
+//       //position: absolute;
+//       color: #fff;
+//       //background: #46a4da;
+//       border-radius: 22px;
+//       border-left-color: #bec9cf;
+//       text-align: center;
+//       left: 20%;
+//       top: 0;
+//       margin: 0 0 0 10%;
+//       line-height: 30px;
+//       // &:after {
+//       //   left: 40%;
+//       //   top: 10px;
+//       //   border: solid transparent;
+//       //   content: " ";
+//       //   height: -3px;
+//       //   width: 10px;
+//       //   position: absolute;
+//       //   pointer-events: none;
+//       //   border-left-color: #bec9cf;
+//       //   border-width: 10px;
+//       //   top: 15px;
+//       //   z-index: -1;
+//       //   }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           //background: #659bec !important;
+//           background: linear-gradient(to bottom, #63e061, #adb7bd) !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           //background: #969da2 !important;
+//           color: #F1F1F1 !important;
+//         }
+//     }
+
+//       &:last-child{
+//         width: 100%;
+//         height: 100%;
+//         //background-color: white;
+
+//         // ion-icon{
+//         //  border-radius: 10% !important;
+
+//         //   box-shadow: none;
+//         //   &:after{
+//         //     //border-width: 0;
+
+//         //       left: 46px;
+//         //       border: solid transparent;
+//         //       content: " ";
+//         //       height: 0;
+//         //       width: 0;
+//         //       //position: absolute;
+//         //       pointer-events: none;
+//         //       border-left-color: #afdcf8;
+//         //       border-width: 0px;
+//         //       top: 10px;
+
+//         //   }
+//         // }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//           padding: 2%;
+//         }
+//         .pending{
+//           //background: #659bec !important;
+//           background: linear-gradient(to bottom, #63e061, #adb7bd) !important;
+//           color: #F1F1F1 !important;
+//           padding: 2%;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           //background: #969da2 !important;
+//           color: #F1F1F1 !important;
+//           padding: 2%;
+//         }
+//         .otherStatus{ // rejeté ou annulé seulement
+//           background: #c00606 !important;
+//           color: #F1F1F1 !important;
+//           padding: 2%;
+//         }
+
+//       }
+//   }
+
+
+
+
+
+//   @media screen and (max-width: map-get($grid-breakpoints,'lg')){
+//     timeline-item{
+//       width: 100%;
+//       timeline-time{
+//         font-size: 1.2rem;
+//         padding: 0%; ////////////////
+//        // width: 50%
+//        .completedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #4caf50 !important;
+
+//       }
+//       .pendingFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//         color: #5ccc60 !important;
+//         //color: #659bec !important;
+//       }
+//       .unreachedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #fff !important;
+
+//       }
+//       .otherStatusFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #c00606 !important;
+
+//       }
+//       }
+
+//     }
+//   }
+//   @media screen and (max-width: map-get($grid-breakpoints,'md')){
+//     &:before{
+
+//       left: 112px !important;
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 30%;
+//       width: 10px;
+//       background: #bec9cf;
+//       //left: 20%;
+//       margin-left: -10px;
+//       height: var(--height) !important;
+//     }
+//     timeline-item{
+//       width: 100%;
+//       ion-card{
+//         margin-left: 0% !important;
+//         overflow-y: scroll;
+//         overflow-x: scroll;
+//         ion-icon{
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//         }
+//         &:last-child{
+//           .operationCompleted{
+//             background: #4caf50 !important;
+//             color: #F1F1F1 !important;
+//             border-radius: 22px !important;
+//             padding: 2%;
+//           }
+//           // .pending{
+//           //   //background: #659bec !important;
+//           //   background: linear-gradient(to bottom, #63e061, #adb7bd) !important;
+//           //   color: #F1F1F1 !important;
+//           // padding: 2%;
+//           // }
+//           .unreached{
+//             background: #adb7bd !important;
+//             //background: #969da2 !important;
+//             color: #F1F1F1 !important;
+//             border-radius: 22px !important;
+//             padding: 2%;
+//           }
+//           .otherStatus{ // rejeté ou annulé seulement
+//             background: #fb0808b8 !important;
+//             color: #F1F1F1 !important;
+//             border-radius: 22px !important;
+//             padding: 2%;
+//           }
+//         }
+//       }
+//       ion-icon{
+//         //left: 10%;
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           //background: #659bec !important;
+//           background: linear-gradient(to bottom, #63e061, #adb7bd) !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           //background: #969da2 !important;
+//           color: #F1F1F1 !important;
+//         }
+//       }
+
+//       timeline-time{
+//         font-size: 1.2rem;
+//         //width: 50%;
+//         left: 5%;
+//         position: relative;
+//         padding: 0%;
+//         span{
+//           text-align: left;
+//         }
+//         .completedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #4caf50 !important;
+
+//         }
+//         .pendingFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//           color: #5ccc60 !important;
+//           //color: #659bec !important;
+//         }
+//         .unreachedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #fff !important;
+
+//         }
+//         .otherStatusFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #fb0808b8 !important;
+
+//         }
+//       }
+//     }
+//   }
+//   @media screen and (max-width: map-get($grid-breakpoints, 'sm' )){
+//     &:before{
+//       //display: none;
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 30%;
+//       left: 112px !important;
+//       width: 10px;
+//       border-left-color: #bec9cf;
+//       //border-left-color: #afdcf8;////
+//       background: #bec9cf;
+//       //margin-left: -10px;
+//       height: var(--height) !important;
+//     }
+//     timeline-item{
+//       width: 100%;
+//       &:last-child{
+//         height: 100%;
+//         border-radius: 22px !important;
+
+//       }
+//       ion-icon{
+//         //position: relative;
+//         //float: left;
+//         left: auto;
+//         margin: 0% 0% 0 8%;
+//         // &:after{
+//         //   left: 57%;
+//         //   top: 10px;
+//         //   border: solid transparent;
+//         //   content: " ";
+//         //   height: -3px;
+//         //   width: 10px;
+//         //   position: absolute;
+//         //   pointer-events: none;
+//         //   border-left-color: #bec9cf;
+//         //   border-width: 10px;
+//         //   top: 6%;
+//         //   z-index: -1;
+//         //   //border-left-color: transparent;
+//         //   //border-left-color: #afdcf8;////
+//         // }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           //background: #659bec !important;
+//           background: linear-gradient(to bottom, #63e061, #adb7bd) !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           //background: #969da2 !important;
+//           color: #F1F1F1 !important;
+//         }
+//       }
+
+//       timeline-time{
+//         font-size: 1.2rem;
+//        // width: 50%;
+//         position: relative;
+//         padding: 0 0 0 0;
+//         left: 5%;
+//         //left: 20px;
+//         span{
+//           text-align: left;
+//         }
+//         .completedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #4caf50 !important;
+
+//         }
+//         .pendingFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//           color: #5ccc60 !important;
+//           //color: #659bec !important;
+//         }
+//         .unreachedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #fff !important;
+
+//         }
+//         .otherStatusFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #c00606 !important;
+
+//         }
+//       }
+//       ion-card{
+//         width: calc(100% - 7px) !important;
+//         margin-left: 0% !important;
+//         overflow-y: scroll;
+//         overflow-x: scroll;
+//         ion-icon{
+//           //position: relative;
+//           //float: left;
+//           left: auto;
+//           margin: 0% 0% 0 0%;
+//           color:none !important;
+//           background: none;
+//           border-radius: 22px;
+//           border-left-color: #bec9cf;
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//       //border-left-color: #afdcf8;////
+//           // &:after{
+//           //   border-left-color: transparent;
+//           //   border-top-color: #afdcf8;
+//           //   top: 50px;
+//           //   left: 10px;
+//           // }
+//           .completed{
+//             background: #4caf50 !important;
+//             color: #F1F1F1 !important;
+//           }
+//           .pending{
+//             //background: #659bec !important;
+//             background: linear-gradient(to bottom, #63e061, #adb7bd) !important;
+//             color: #F1F1F1 !important;
+//           }
+//           .unreached{
+//             background: #adb7bd !important;
+//             //background: #969da2 !important;
+//             color: #F1F1F1 !important;
+//           }
+//         }
+//         &:last-child{
+//           .operationCompleted{
+//             background: #4caf50 !important;
+//             color: #F1F1F1 !important;
+//             border-radius: 22px !important;
+//             padding: 2%;
+//           }
+//           // .pending{
+//           //   //background: #659bec !important;
+//           //   background: linear-gradient(to bottom, #63e061, #adb7bd) !important;
+//           //   color: #F1F1F1 !important;
+//           // padding: 2%;
+//           // }
+//           .unreached{
+//             background: #adb7bd !important;
+//             //background: #969da2 !important;
+//             color: #F1F1F1 !important;
+//             border-radius: 22px !important;
+//             padding: 2%;
+//           }
+//           .otherStatus{ // rejeté ou annulé seulement
+//             background: #fb0808b8 !important;
+//             color: #F1F1F1 !important;
+//             border-radius: 22px !important;
+//             padding: 2%;
+//           }
+//         }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           //background: #659bec !important;
+//           background: linear-gradient(to bottom, #63e061, #adb7bd) !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//       } //
+//     }
+//   }
+
+
+
+//   // .timeline timeline-item ion-icon .completed{
+//   //   background: #4caf50 !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//   // .timeline timeline-item ion-icon .pending{
+//   //   background: #659bec !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//   // .timeline timeline-item ion-icon .unreached{
+//   //   background: #adb7bd !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//       ///////////////////////////////
+
+//       // body{
+//       //   background: #F1F1F1;
+//       // }
+
+//       // .container{
+//       //   width: 1200px;
+//       //   margin: 200px auto;
+//       // }
+
+//       // .timeline{
+//       //   counter-reset: year 2013;
+//       //   position: relative;
+//       // }
+
+//       // .timeline li{
+//       //   list-style: none;
+//       //   float: left;
+//       //   width: 33.3333%;
+//       //   position: relative;
+//       //   text-align: center;
+//       //   text-transform: uppercase;
+//       //   font-family: 'Dosis', sans-serif;
+//       // }
+
+//       // ul:nth-child(1){
+//       //   color: #4caf50;
+//       // }
+
+//       // .timeline ion-icon:before{
+//       //   counter-increment: year;
+//       //   content: counter(year);
+//       //   width: 50px;
+//       //   height: 50px;
+//       //   border: 3px solid #4caf50;
+//       //   border-radius: 50%;
+//       //   display: block;
+//       //   text-align: center;
+//       //   line-height: 50px;
+//       //   margin: 0 auto 10px auto;
+//       //   background: #F1F1F1;
+//       //   color: #000;
+//       //   transition: all ease-in-out .3s;
+//       //   cursor: pointer;
+//       // }
+
+//       // .timeline ion-icon:after{
+//       //   content: "";
+//       //   position: absolute;
+//       //   width: 100%;
+//       //   height: 1px;
+//       //   background-color: grey;
+//       //   top: 25px;
+//       //   left: -50%;
+//       //   z-index: -999;
+//       //   transition: all ease-in-out .3s;
+//       // }
+
+//       // .timeline ion-icon:first-child:after{
+//       //   content: none;
+//       // }
+//       // .timeline ion-icon.active{
+//       //   color: #555555;
+//       // }
+//       // .timeline ion-icon.active:before{
+//       //   background: #4caf50;
+//       //   color: #F1F1F1;
+//       // }
+
+//       // .timeline ion-icon.active + ion-icon:after{
+//       //   background: #4caf50;
+//       // }
+
+
+
+//       ////////////////////////////
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// .timeline1 {
+//   margin: 30px 0 0 0;
+//   padding: 0;
+//   padding-bottom: 50% !important;
+//   position: relative;
+// &:before {
+//     content: '';
+//     position: absolute;
+//     top: 4%;
+//     bottom: 28% !important;
+
+//     left: 29%;
+//     width: 10px;
+//     background: #bec9cf;
+//     //margin-left: -10px;
+//   }
+
+//   timeline-item {
+//     width: 100%;
+//     position: relative;
+//     display: inline-block;
+//     timeline-time {
+//       display: block;
+//       //width: 50%;
+//       padding-right: 50px;
+//       position: absolute;
+//       span {
+//         display: block;
+//         text-align: right;
+//         &:last-child {
+//           font-size: 1.2em;
+//           //color: #3594cb;
+//           color: #4caf50;
+//           height: 100%;
+//           //border-radius: 10%
+
+//         }
+//       }
+//       .completedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #4caf50 !important;
+
+//       }
+//       .pendingFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//         color: #4caf50 !important;
+//         //color: #659bec !important;
+//       }
+//       .unreachedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #fff !important;
+
+//       }
+//     }
+//     /* Right content */
+//     ion-card {
+//       margin-left: 0% !important;
+//       width: 75% !important;
+//       position: relative;
+//       overflow-y: scroll;
+//         overflow-x: scroll;
+//       ion-icon {
+//           width: 10px;
+//           height: 10px;
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//           //position: absolute;
+//           //color: #fff;
+//           //background: #46a4da;
+//           border-radius: 50%;
+//           border-left-color: #bec9cf;
+//       //border-left-color: #afdcf8;////
+//           text-align: center;
+//           //left: 20%;
+//           top: 0;
+//           //margin: 0 0 0 -25px;
+//           //line-height: 40px;
+//           // &:after {
+//           //   left: 48px;
+//           //   top: 10px;
+//           //   border: solid transparent;
+//           //   content: " ";
+//           //   height: -3px;
+//           //   width: 10px;
+//           //   position: absolute;
+//           //   pointer-events: none;
+//           //   border-left-color: #bec9cf;
+//           //   border-width: 10px;
+//           //   top: 15px;
+//           //   }
+//             .completed{
+//               background: #4caf50 !important;
+//               color: #F1F1F1 !important;
+//             }
+//             .pending{
+//               background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//               // background: #659bec !important;
+//               color: #F1F1F1 !important;
+//             }
+//             .unreached{
+//               background: #adb7bd !important;
+//               color: #F1F1F1 !important;
+//             }
+//         }
+//     }
+//     ion-icon {
+//       width: 40px;
+//       height: 40px;
+//       font-size: 1.4em;
+//       //position: absolute;
+//       color: #fff;
+//       background: #46a4da;
+//       border-radius: 50%;
+//       border-left-color: #bec9cf;
+//       text-align: center;
+//       left: 20%;
+//       top: 0;
+//       margin: 0 0 0 10%;
+//       line-height: 40px;
+//       // &:after {
+//       //   left: 40%;
+//       //   top: 10px;
+//       //   border: solid transparent;
+//       //   content: " ";
+//       //   height: -3px;
+//       //   width: 10px;
+//       //   position: absolute;
+//       //   pointer-events: none;
+//       //   border-left-color: #bec9cf;
+//       //   border-width: 10px;
+//       //   top: 15px;
+//       //   z-index: -1;
+//       //   }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//     }
+
+//       &:last-child{
+//         width: 100%;
+//         height: 100%;
+//         //background-color: white;
+
+//         // ion-icon{
+//         //  border-radius: 10% !important;
+
+//         //   box-shadow: none;
+//         //   &:after{
+//         //     //border-width: 0;
+
+//         //       left: 46px;
+//         //       border: solid transparent;
+//         //       content: " ";
+//         //       height: 0;
+//         //       width: 0;
+//         //       //position: absolute;
+//         //       pointer-events: none;
+//         //       border-left-color: #afdcf8;
+//         //       border-width: 0px;
+//         //       top: 10px;
+
+//         //   }
+//         // }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+
+//       }
+//   }
+
+
+
+
+
+//   @media screen and (max-width: map-get($grid-breakpoints,'lg')){
+//     timeline-item{
+//       width: 100%;
+//       timeline-time{
+//         font-size: 1.6em;
+//        // width: 50%
+//        .completedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #4caf50 !important;
+
+//       }
+//       .pendingFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//         color: #5ccc60 !important;
+//         //color: #659bec !important;
+//       }
+//       .unreachedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #fff !important;
+
+//       }
+//       }
+
+//     }
+//   }
+//   @media screen and (max-width: map-get($grid-breakpoints,'md')){
+//     &:before{
+
+//       left: 31%;
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 30%;
+//       width: 10px;
+//       background: #bec9cf;
+//       //left: 20%;
+//       margin-left: -10px;
+//     }
+//     timeline-item{
+//       width: 100%;
+//       ion-card{
+//         margin-left: 0% !important;
+//         overflow-y: scroll;
+//         overflow-x: scroll;
+//         ion-icon{
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//         }
+//       }
+//       ion-icon{
+//         //left: 10%;
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//       }
+
+//       timeline-time{
+//         font-size: 0.8em;
+//         //width: 50%;
+//         left: 5%;
+//         position: relative;
+//         span{
+//           text-align: left;
+//         }
+//         .completedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #4caf50 !important;
+
+//         }
+//         .pendingFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//           color: #5ccc60 !important;
+//           //color: #659bec !important;
+//         }
+//         .unreachedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #fff !important;
+
+//         }
+//       }
+//     }
+//   }
+//   @media screen and (max-width: map-get($grid-breakpoints, 'sm' )){
+//     &:before{
+//       //display: none;
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 30%;
+//       left: 35%;
+//       width: 10px;
+//       border-left-color: #bec9cf;
+//       //border-left-color: #afdcf8;////
+//       background: #bec9cf;
+//       //margin-left: -10px;
+//     }
+//     timeline-item{
+//       width: 100%;
+//       &:last-child{
+//         height: 100%;
+//         //border-radius: 10% !important;
+
+//       }
+//       ion-icon{
+//         //position: relative;
+//         //float: left;
+//         left: auto;
+//         margin: 0% 0% 0 8%;
+//         // &:after{
+//         //   left: 77%;
+//         //   top: 10px;
+//         //   border: solid transparent;
+//         //   content: " ";
+//         //   height: -3px;
+//         //   width: 10px;
+//         //   position: absolute;
+//         //   pointer-events: none;
+//         //   border-left-color: #bec9cf;
+//         //   border-width: 10px;
+//         //   top: 15px;
+//         //   z-index: -1;
+//         //   //border-left-color: transparent;
+//         //   //border-left-color: #afdcf8;////
+//         // }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//       }
+
+//       timeline-time{
+//        // width: 50%;
+//         position: relative;
+//         padding: 0 0 0 0;
+//         //left: 20px;
+//         span{
+//           text-align: left;
+//         }
+//         .completedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #4caf50 !important;
+
+//         }
+//         .pendingFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//           color: #5ccc60 !important;
+//           //color: #659bec !important;
+//         }
+//         .unreachedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #fff !important;
+
+//         }
+//       }
+//       ion-card{
+//         width: calc(100% - 20px) !important;
+//         margin-left: 0% !important;
+//         overflow-y: scroll;
+//         overflow-x: scroll;
+//         ion-icon{
+//           //position: relative;
+//           //float: left;
+//           left: auto;
+//           margin: 0% 0% 0 0%;
+//           color:none !important;
+//           background: none;
+//           border-radius: 50%;
+//           border-left-color: #bec9cf;
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//       //border-left-color: #afdcf8;////
+//           // &:after{
+//           //   border-left-color: transparent;
+//           //   border-top-color: #afdcf8;
+//           //   top: 50px;
+//           //   left: 10px;
+//           // }
+//           .completed{
+//             background: #4caf50 !important;
+//             color: #F1F1F1 !important;
+//           }
+//           .pending{
+//             background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//             // background: #659bec !important;
+//             color: #F1F1F1 !important;
+//           }
+//           .unreached{
+//             background: #adb7bd !important;
+//             color: #F1F1F1 !important;
+//           }
+//         }
+//       }
+//     }
+//   }
+
+
+
+//   // .timeline timeline-item ion-icon .completed{
+//   //   background: #4caf50 !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//   // .timeline timeline-item ion-icon .pending{
+//   //   background: #659bec !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//   // .timeline timeline-item ion-icon .unreached{
+//   //   background: #adb7bd !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//       ///////////////////////////////
+
+//       // body{
+//       //   background: #F1F1F1;
+//       // }
+
+//       // .container{
+//       //   width: 1200px;
+//       //   margin: 200px auto;
+//       // }
+
+//       // .timeline{
+//       //   counter-reset: year 2013;
+//       //   position: relative;
+//       // }
+
+//       // .timeline li{
+//       //   list-style: none;
+//       //   float: left;
+//       //   width: 33.3333%;
+//       //   position: relative;
+//       //   text-align: center;
+//       //   text-transform: uppercase;
+//       //   font-family: 'Dosis', sans-serif;
+//       // }
+
+//       // ul:nth-child(1){
+//       //   color: #4caf50;
+//       // }
+
+//       // .timeline ion-icon:before{
+//       //   counter-increment: year;
+//       //   content: counter(year);
+//       //   width: 50px;
+//       //   height: 50px;
+//       //   border: 3px solid #4caf50;
+//       //   border-radius: 50%;
+//       //   display: block;
+//       //   text-align: center;
+//       //   line-height: 50px;
+//       //   margin: 0 auto 10px auto;
+//       //   background: #F1F1F1;
+//       //   color: #000;
+//       //   transition: all ease-in-out .3s;
+//       //   cursor: pointer;
+//       // }
+
+//       // .timeline ion-icon:after{
+//       //   content: "";
+//       //   position: absolute;
+//       //   width: 100%;
+//       //   height: 1px;
+//       //   background-color: grey;
+//       //   top: 25px;
+//       //   left: -50%;
+//       //   z-index: -999;
+//       //   transition: all ease-in-out .3s;
+//       // }
+
+//       // .timeline ion-icon:first-child:after{
+//       //   content: none;
+//       // }
+//       // .timeline ion-icon.active{
+//       //   color: #555555;
+//       // }
+//       // .timeline ion-icon.active:before{
+//       //   background: #4caf50;
+//       //   color: #F1F1F1;
+//       // }
+
+//       // .timeline ion-icon.active + ion-icon:after{
+//       //   background: #4caf50;
+//       // }
+
+
+
+//       ////////////////////////////
+// }
+
+
+
+// .timeline4 {
+//   margin: 30px 0 0 0;
+//   padding: 0;
+//   padding-bottom: 50% !important;
+//   position: relative;
+// &:before {
+//     content: '';
+//     position: absolute;
+//     top: 4%;
+//     bottom: 50% !important;
+
+//     left: 29%;
+//     width: 10px;
+//     background: #bec9cf;
+//     //margin-left: -10px;
+//   }
+
+//   timeline-item {
+//     width: 100%;
+//     position: relative;
+//     display: inline-block;
+//     timeline-time {
+//       display: block;
+//       //width: 50%;
+//       padding-right: 50px;
+//       position: absolute;
+//       span {
+//         display: block;
+//         text-align: right;
+//         &:last-child {
+//           font-size: 1.2em;
+//           //color: #3594cb;
+//           color: #4caf50;
+//           height: 100%;
+//           //border-radius: 10%
+
+//         }
+//       }
+//       .completedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #4caf50 !important;
+
+//       }
+//       .pendingFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//         color: #4caf50 !important;
+//         //color: #659bec !important;
+//       }
+//       .unreachedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #fff !important;
+
+//       }
+//     }
+//     /* Right content */
+//     ion-card {
+//       margin-left: 0% !important;
+//       width: 75% !important;
+//       position: relative;
+//       overflow-y: scroll;
+//         overflow-x: scroll;
+//       ion-icon {
+//           width: 10px;
+//           height: 10px;
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//           //position: absolute;
+//           //color: #fff;
+//           //background: #46a4da;
+//           border-radius: 50%;
+//           border-left-color: #bec9cf;
+//       //border-left-color: #afdcf8;////
+//           text-align: center;
+//           //left: 20%;
+//           top: 0;
+//           //margin: 0 0 0 -25px;
+//           //line-height: 40px;
+//           // &:after {
+//           //   left: 48px;
+//           //   top: 10px;
+//           //   border: solid transparent;
+//           //   content: " ";
+//           //   height: -3px;
+//           //   width: 10px;
+//           //   position: absolute;
+//           //   pointer-events: none;
+//           //   border-left-color: #bec9cf;
+//           //   border-width: 10px;
+//           //   top: 15px;
+//           //   }
+//             .completed{
+//               background: #4caf50 !important;
+//               color: #F1F1F1 !important;
+//             }
+//             .pending{
+//               // background: #659bec !important;
+//               background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//               color: #F1F1F1 !important;
+//             }
+//             .unreached{
+//               background: #adb7bd !important;
+//               color: #F1F1F1 !important;
+//             }
+//         }
+//     }
+//     ion-icon {
+//       width: 40px;
+//       height: 40px;
+//       font-size: 1.4em;
+//       //position: absolute;
+//       color: #fff;
+//       background: #46a4da;
+//       border-radius: 50%;
+//       border-left-color: #bec9cf;
+//       text-align: center;
+//       left: 20%;
+//       top: 0;
+//       margin: 0 0 0 10%;
+//       line-height: 40px;
+//       // &:after {
+//       //   left: 40%;
+//       //   top: 10px;
+//       //   border: solid transparent;
+//       //   content: " ";
+//       //   height: -3px;
+//       //   width: 10px;
+//       //   position: absolute;
+//       //   pointer-events: none;
+//       //   border-left-color: #bec9cf;
+//       //   border-width: 10px;
+//       //   top: 15px;
+//       //   z-index: -1;
+//       //   }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//     }
+
+//       &:last-child{
+//         width: 100%;
+//         height: 100%;
+//         //background-color: white;
+
+//         // ion-icon{
+//         //  border-radius: 10% !important;
+
+//         //   box-shadow: none;
+//         //   &:after{
+//         //     //border-width: 0;
+
+//         //       left: 46px;
+//         //       border: solid transparent;
+//         //       content: " ";
+//         //       height: 0;
+//         //       width: 0;
+//         //       //position: absolute;
+//         //       pointer-events: none;
+//         //       border-left-color: #afdcf8;
+//         //       border-width: 0px;
+//         //       top: 10px;
+
+//         //   }
+//         // }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+
+//       }
+//   }
+
+
+
+
+
+//   @media screen and (max-width: map-get($grid-breakpoints,'lg')){
+//     timeline-item{
+//       width: 100%;
+//       timeline-time{
+//         font-size: 1.6em;
+//        // width: 50%
+//        .completedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #4caf50 !important;
+
+//       }
+//       .pendingFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//         color: #5ccc60 !important;
+//         //color: #659bec !important;
+//       }
+//       .unreachedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #fff !important;
+
+//       }
+//       }
+
+//     }
+//   }
+//   @media screen and (max-width: map-get($grid-breakpoints,'md')){
+//     &:before{
+
+//       left: 31%;
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 30%;
+//       width: 10px;
+//       background: #bec9cf;
+//       //left: 20%;
+//       margin-left: -10px;
+//     }
+//     timeline-item{
+//       width: 100%;
+//       ion-card{
+//         margin-left: 0% !important;
+//         overflow-y: scroll;
+//         overflow-x: scroll;
+//         ion-icon{
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//         }
+//       }
+//       ion-icon{
+//         //left: 10%;
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//       }
+
+//       timeline-time{
+//         font-size: 0.8em;
+//         //width: 50%;
+//         left: 5%;
+//         position: relative;
+//         span{
+//           text-align: left;
+//         }
+//         .completedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #4caf50 !important;
+
+//         }
+//         .pendingFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//           color: #5ccc60 !important;
+//           //color: #659bec !important;
+//         }
+//         .unreachedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #fff !important;
+
+//         }
+//       }
+//     }
+//   }
+//   @media screen and (max-width: map-get($grid-breakpoints, 'sm' )){
+//     &:before{
+//       //display: none;
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 30%;
+//       left: 35%;
+//       width: 10px;
+//       border-left-color: #bec9cf;
+//       //border-left-color: #afdcf8;////
+//       background: #bec9cf;
+//       //margin-left: -10px;
+//     }
+//     timeline-item{
+//       width: 100%;
+//       &:last-child{
+//         height: 100%;
+//         //border-radius: 10% !important;
+
+//       }
+//       ion-icon{
+//         //position: relative;
+//         //float: left;
+//         left: auto;
+//         margin: 0% 0% 0 8%;
+//         // &:after{
+//         //   left: 77%;
+//         //   top: 10px;
+//         //   border: solid transparent;
+//         //   content: " ";
+//         //   height: -3px;
+//         //   width: 10px;
+//         //   position: absolute;
+//         //   pointer-events: none;
+//         //   border-left-color: #bec9cf;
+//         //   border-width: 10px;
+//         //   top: 15px;
+//         //   z-index: -1;
+//         //   //border-left-color: transparent;
+//         //   //border-left-color: #afdcf8;////
+//         // }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//       }
+
+//       timeline-time{
+//        // width: 50%;
+//         position: relative;
+//         padding: 0 0 0 0;
+//         //left: 20px;
+//         span{
+//           text-align: left;
+//         }
+//         .completedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #4caf50 !important;
+
+//         }
+//         .pendingFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//           color: #5ccc60 !important;
+//           //color: #659bec !important;
+//         }
+//         .unreachedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #fff !important;
+
+//         }
+//       }
+//       ion-card{
+//         width: calc(100% - 20px) !important;
+//         margin-left: 0% !important;
+//         overflow-y: scroll;
+//         overflow-x: scroll;
+//         ion-icon{
+//           //position: relative;
+//           //float: left;
+//           left: auto;
+//           margin: 0% 0% 0 0%;
+//           color:none !important;
+//           background: none;
+//           border-radius: 50%;
+//           border-left-color: #bec9cf;
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//       //border-left-color: #afdcf8;////
+//           // &:after{
+//           //   border-left-color: transparent;
+//           //   border-top-color: #afdcf8;
+//           //   top: 50px;
+//           //   left: 10px;
+//           // }
+//           .completed{
+//             background: #4caf50 !important;
+//             color: #F1F1F1 !important;
+//           }
+//           .pending{
+//             background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//             // background: #659bec !important;
+//             color: #F1F1F1 !important;
+//           }
+//           .unreached{
+//             background: #adb7bd !important;
+//             color: #F1F1F1 !important;
+//           }
+//         }
+//       }
+//     }
+//   }
+
+
+
+//   // .timeline timeline-item ion-icon .completed{
+//   //   background: #4caf50 !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//   // .timeline timeline-item ion-icon .pending{
+//   //   background: #659bec !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//   // .timeline timeline-item ion-icon .unreached{
+//   //   background: #adb7bd !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//       ///////////////////////////////
+
+//       // body{
+//       //   background: #F1F1F1;
+//       // }
+
+//       // .container{
+//       //   width: 1200px;
+//       //   margin: 200px auto;
+//       // }
+
+//       // .timeline{
+//       //   counter-reset: year 2013;
+//       //   position: relative;
+//       // }
+
+//       // .timeline li{
+//       //   list-style: none;
+//       //   float: left;
+//       //   width: 33.3333%;
+//       //   position: relative;
+//       //   text-align: center;
+//       //   text-transform: uppercase;
+//       //   font-family: 'Dosis', sans-serif;
+//       // }
+
+//       // ul:nth-child(1){
+//       //   color: #4caf50;
+//       // }
+
+//       // .timeline ion-icon:before{
+//       //   counter-increment: year;
+//       //   content: counter(year);
+//       //   width: 50px;
+//       //   height: 50px;
+//       //   border: 3px solid #4caf50;
+//       //   border-radius: 50%;
+//       //   display: block;
+//       //   text-align: center;
+//       //   line-height: 50px;
+//       //   margin: 0 auto 10px auto;
+//       //   background: #F1F1F1;
+//       //   color: #000;
+//       //   transition: all ease-in-out .3s;
+//       //   cursor: pointer;
+//       // }
+
+//       // .timeline ion-icon:after{
+//       //   content: "";
+//       //   position: absolute;
+//       //   width: 100%;
+//       //   height: 1px;
+//       //   background-color: grey;
+//       //   top: 25px;
+//       //   left: -50%;
+//       //   z-index: -999;
+//       //   transition: all ease-in-out .3s;
+//       // }
+
+//       // .timeline ion-icon:first-child:after{
+//       //   content: none;
+//       // }
+//       // .timeline ion-icon.active{
+//       //   color: #555555;
+//       // }
+//       // .timeline ion-icon.active:before{
+//       //   background: #4caf50;
+//       //   color: #F1F1F1;
+//       // }
+
+//       // .timeline ion-icon.active + ion-icon:after{
+//       //   background: #4caf50;
+//       // }
+
+
+
+//       ////////////////////////////
+// }
+
+
+
+
+// .timeline2 {
+//   margin: 30px 0 0 0;
+//   padding: 0;
+//   padding-bottom: 50% !important;
+//   position: relative;
+// &:before {
+//     content: '';
+//     position: absolute;
+//     top: 4%;
+//     bottom:-4% !important;
+
+//     left: 29%;
+//     width: 10px;
+//     background: #bec9cf;
+//     //margin-left: -10px;
+//   }
+
+
+
+
+
+//   timeline-item {
+//     width: 100%;
+//     position: relative;
+//     display: inline-block;
+//     timeline-time {
+//       display: block;
+//       //width: 50%;
+//       padding-right: 50px;
+//       position: absolute;
+//       span {
+//         display: block;
+//         text-align: right;
+//         &:last-child {
+//           font-size: 1.2em;
+//           //color: #3594cb;
+//           color: #4caf50;
+//           height: 100%;
+//           //border-radius: 10%
+
+//         }
+//       }
+//       .completedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #4caf50 !important;
+
+//       }
+//       .pendingFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//         color: #4caf50 !important;
+//         //color: #659bec !important;
+//       }
+//       .unreachedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #fff !important;
+
+//       }
+//     }
+//     /* Right content */
+//     ion-card {
+//       margin-left: 0% !important;
+//       width: 75% !important;
+//       position: relative;
+//       overflow-y: scroll;
+//         overflow-x: scroll;
+//       ion-icon {
+//           width: 10px;
+//           height: 10px;
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//           //position: absolute;
+//           //color: #fff;
+//           //background: #46a4da;
+//           border-radius: 50%;
+//           border-left-color: #bec9cf;
+//       //border-left-color: #afdcf8;////
+//           text-align: center;
+//           //left: 20%;
+//           top: 0;
+//           //margin: 0 0 0 -25px;
+//           //line-height: 40px;
+//           // &:after {
+//           //   left: 48px;
+//           //   top: 10px;
+//           //   border: solid transparent;
+//           //   content: " ";
+//           //   height: -3px;
+//           //   width: 10px;
+//           //   position: absolute;
+//           //   pointer-events: none;
+//           //   border-left-color: #bec9cf;
+//           //   border-width: 10px;
+//           //   top: 15px;
+//           //   }
+//             .completed{
+//               background: #4caf50 !important;
+//               color: #F1F1F1 !important;
+//             }
+//             .pending{
+//               background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//               // background: #659bec !important;
+//               color: #F1F1F1 !important;
+//             }
+//             .unreached{
+//               background: #adb7bd !important;
+//               color: #F1F1F1 !important;
+//             }
+//         }
+//     }
+//     ion-icon {
+//       width: 40px;
+//       height: 40px;
+//       font-size: 1.4em;
+//       //position: absolute;
+//       color: #fff;
+//       background: #46a4da;
+//       border-radius: 50%;
+//       border-left-color: #bec9cf;
+//       text-align: center;
+//       left: 20%;
+//       top: 0;
+//       margin: 0 0 0 10%;
+//       line-height: 40px;
+//       // &:after {
+//       //   left: 40%;
+//       //   top: 10px;
+//       //   border: solid transparent;
+//       //   content: " ";
+//       //   height: -3px;
+//       //   width: 10px;
+//       //   position: absolute;
+//       //   pointer-events: none;
+//       //   border-left-color: #bec9cf;
+//       //   border-width: 10px;
+//       //   top: 15px;
+//       //   z-index: -1;
+//       //   }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//     }
+
+//       &:last-child{
+//         width: 100%;
+//         height: 100%;
+//         //background-color: white;
+
+//         // ion-icon{
+//         //  border-radius: 10% !important;
+
+//         //   box-shadow: none;
+//         //   &:after{
+//         //     //border-width: 0;
+
+//         //       left: 46px;
+//         //       border: solid transparent;
+//         //       content: " ";
+//         //       height: 0;
+//         //       width: 0;
+//         //       //position: absolute;
+//         //       pointer-events: none;
+//         //       border-left-color: #afdcf8;
+//         //       border-width: 0px;
+//         //       top: 10px;
+
+//         //   }
+//         // }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+
+//       }
+//   }
+
+
+
+
+
+//   @media screen and (max-width: map-get($grid-breakpoints,'lg')){
+//     timeline-item{
+//       width: 100%;
+//       timeline-time{
+//         font-size: 1.6em;
+//        // width: 50%
+//        .completedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #4caf50 !important;
+
+//       }
+//       .pendingFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//         color: #5ccc60 !important;
+//         //color: #659bec !important;
+//       }
+//       .unreachedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #fff !important;
+
+//       }
+//       }
+
+//     }
+//   }
+//   @media screen and (max-width: map-get($grid-breakpoints,'md')){
+//     &:before{
+
+//       left: 31%;
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 30%;
+//       width: 10px;
+//       background: #bec9cf;
+//       //left: 20%;
+//       margin-left: -10px;
+//     }
+//     timeline-item{
+//       width: 100%;
+//       ion-card{
+//         margin-left: 0% !important;
+//         overflow-y: scroll;
+//         overflow-x: scroll;
+//         ion-icon{
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//         }
+//       }
+//       ion-icon{
+//         //left: 10%;
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//       }
+
+//       timeline-time{
+//         font-size: 0.8em;
+//         //width: 50%;
+//         left: 5%;
+//         position: relative;
+//         span{
+//           text-align: left;
+//         }
+//         .completedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #4caf50 !important;
+
+//         }
+//         .pendingFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//           color: #5ccc60 !important;
+//           //color: #659bec !important;
+//         }
+//         .unreachedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #fff !important;
+
+//         }
+//       }
+//     }
+//   }
+//   @media screen and (max-width: map-get($grid-breakpoints, 'sm' )){
+//     &:before{
+//       //display: none;
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 30%;
+//       left: 35%;
+//       width: 10px;
+//       border-left-color: #bec9cf;
+//       //border-left-color: #afdcf8;////
+//       background: #bec9cf;
+//       //margin-left: -10px;
+//     }
+//     timeline-item{
+//       width: 100%;
+//       &:last-child{
+//         height: 100%;
+//         //border-radius: 10% !important;
+
+//       }
+//       ion-icon{
+//         //position: relative;
+//         //float: left;
+//         left: auto;
+//         margin: 0% 0% 0 8%;
+//         // &:after{
+//         //   left: 77%;
+//         //   top: 10px;
+//         //   border: solid transparent;
+//         //   content: " ";
+//         //   height: -3px;
+//         //   width: 10px;
+//         //   position: absolute;
+//         //   pointer-events: none;
+//         //   border-left-color: #bec9cf;
+//         //   border-width: 10px;
+//         //   top: 15px;
+//         //   z-index: -1;
+//         //   //border-left-color: transparent;
+//         //   //border-left-color: #afdcf8;////
+//         // }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//       }
+
+//       timeline-time{
+//        // width: 50%;
+//         position: relative;
+//         padding: 0 0 0 0;
+//         //left: 20px;
+//         span{
+//           text-align: left;
+//         }
+//         .completedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #4caf50 !important;
+
+//         }
+//         .pendingFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//           color: #5ccc60 !important;
+//           //color: #659bec !important;
+//         }
+//         .unreachedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #fff !important;
+
+//         }
+//       }
+//       ion-card{
+//         width: calc(100% - 20px) !important;
+//         margin-left: 0% !important;
+//         overflow-y: scroll;
+//         overflow-x: scroll;
+//         ion-icon{
+//           //position: relative;
+//           //float: left;
+//           left: auto;
+//           margin: 0% 0% 0 0%;
+//           color:none !important;
+//           background: none;
+//           border-radius: 50%;
+//           border-left-color: #bec9cf;
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//       //border-left-color: #afdcf8;////
+//           // &:after{
+//           //   border-left-color: transparent;
+//           //   border-top-color: #afdcf8;
+//           //   top: 50px;
+//           //   left: 10px;
+//           // }
+//           .completed{
+//             background: #4caf50 !important;
+//             color: #F1F1F1 !important;
+//           }
+//           .pending{
+//             background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//             // background: #659bec !important;
+//             color: #F1F1F1 !important;
+//           }
+//           .unreached{
+//             background: #adb7bd !important;
+//             color: #F1F1F1 !important;
+//           }
+//         }
+//       }
+//     }
+//   }
+
+
+
+//   // .timeline timeline-item ion-icon .completed{
+//   //   background: #4caf50 !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//   // .timeline timeline-item ion-icon .pending{
+//   //   background: #659bec !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//   // .timeline timeline-item ion-icon .unreached{
+//   //   background: #adb7bd !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//       ///////////////////////////////
+
+//       // body{
+//       //   background: #F1F1F1;
+//       // }
+
+//       // .container{
+//       //   width: 1200px;
+//       //   margin: 200px auto;
+//       // }
+
+//       // .timeline{
+//       //   counter-reset: year 2013;
+//       //   position: relative;
+//       // }
+
+//       // .timeline li{
+//       //   list-style: none;
+//       //   float: left;
+//       //   width: 33.3333%;
+//       //   position: relative;
+//       //   text-align: center;
+//       //   text-transform: uppercase;
+//       //   font-family: 'Dosis', sans-serif;
+//       // }
+
+//       // ul:nth-child(1){
+//       //   color: #4caf50;
+//       // }
+
+//       // .timeline ion-icon:before{
+//       //   counter-increment: year;
+//       //   content: counter(year);
+//       //   width: 50px;
+//       //   height: 50px;
+//       //   border: 3px solid #4caf50;
+//       //   border-radius: 50%;
+//       //   display: block;
+//       //   text-align: center;
+//       //   line-height: 50px;
+//       //   margin: 0 auto 10px auto;
+//       //   background: #F1F1F1;
+//       //   color: #000;
+//       //   transition: all ease-in-out .3s;
+//       //   cursor: pointer;
+//       // }
+
+//       // .timeline ion-icon:after{
+//       //   content: "";
+//       //   position: absolute;
+//       //   width: 100%;
+//       //   height: 1px;
+//       //   background-color: grey;
+//       //   top: 25px;
+//       //   left: -50%;
+//       //   z-index: -999;
+//       //   transition: all ease-in-out .3s;
+//       // }
+
+//       // .timeline ion-icon:first-child:after{
+//       //   content: none;
+//       // }
+//       // .timeline ion-icon.active{
+//       //   color: #555555;
+//       // }
+//       // .timeline ion-icon.active:before{
+//       //   background: #4caf50;
+//       //   color: #F1F1F1;
+//       // }
+
+//       // .timeline ion-icon.active + ion-icon:after{
+//       //   background: #4caf50;
+//       // }
+
+
+
+//       ////////////////////////////
+// }
+
+
+
+// .timeline3 {
+//   margin: 30px 0 0 0;
+//   padding: 0;
+//   padding-bottom: 50% !important;
+//   position: relative;
+// &:before {
+//     content: '';
+//     position: absolute;
+//     top: 4%;
+//     bottom:-85% !important;
+
+//     left: 29%;
+//     width: 10px;
+//     background: #bec9cf;
+//     //margin-left: -10px;
+//   }
+
+
+//     &:before {
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 0% !important;
+
+//       left: 29%;
+//       width: 10px;
+//       background: #bec9cf;
+//       //margin-left: -10px;
+//     }
+
+
+//     &:before {
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 0% !important;
+
+//       left: 29%;
+//       width: 10px;
+//       background: #bec9cf;
+//       //margin-left: -10px;
+//     }
+//   // if $type == line2 {
+//   //   color: red;
+//   // } @else if $type == line3 {
+//   //   color: green;
+//   // } @else {
+//   //   color: black;
+//   // }
+
+//   timeline-item {
+//     width: 100%;
+//     position: relative;
+//     display: inline-block;
+//     timeline-time {
+//       display: block;
+//       //width: 50%;
+//       padding-right: 50px;
+//       position: absolute;
+//       span {
+//         display: block;
+//         text-align: right;
+//         &:last-child {
+//           font-size: 1.2em;
+//           //color: #3594cb;
+//           color: #4caf50;
+//           height: 100%;
+//           //border-radius: 10%
+
+//         }
+//       }
+//       .completedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #4caf50 !important;
+
+//       }
+//       .pendingFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//         color: #4caf50 !important;
+//         //color: #659bec !important;
+//       }
+//       .unreachedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #fff !important;
+
+//       }
+//     }
+//     /* Right content */
+//     ion-card {
+//       margin-left: 0% !important;
+//       width: 75% !important;
+//       position: relative;
+//       overflow-y: scroll;
+//         overflow-x: scroll;
+//       ion-icon {
+//           width: 10px;
+//           height: 10px;
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//           //position: absolute;
+//           //color: #fff;
+//           //background: #46a4da;
+//           border-radius: 50%;
+//           border-left-color: #bec9cf;
+//       //border-left-color: #afdcf8;////
+//           text-align: center;
+//           //left: 20%;
+//           top: 0;
+//           //margin: 0 0 0 -25px;
+//           //line-height: 40px;
+//           // &:after {
+//           //   left: 48px;
+//           //   top: 10px;
+//           //   border: solid transparent;
+//           //   content: " ";
+//           //   height: -3px;
+//           //   width: 10px;
+//           //   position: absolute;
+//           //   pointer-events: none;
+//           //   border-left-color: #bec9cf;
+//           //   border-width: 10px;
+//           //   top: 15px;
+//           //   }
+//             .completed{
+//               background: #4caf50 !important;
+//               color: #F1F1F1 !important;
+//             }
+//             .pending{
+//               background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//               // background: #659bec !important;
+//               color: #F1F1F1 !important;
+//             }
+//             .unreached{
+//               background: #adb7bd !important;
+//               color: #F1F1F1 !important;
+//             }
+//         }
+//     }
+//     ion-icon {
+//       width: 40px;
+//       height: 40px;
+//       font-size: 1.4em;
+//       //position: absolute;
+//       color: #fff;
+//       background: #46a4da;
+//       border-radius: 50%;
+//       border-left-color: #bec9cf;
+//       text-align: center;
+//       left: 20%;
+//       top: 0;
+//       margin: 0 0 0 10%;
+//       line-height: 40px;
+//       // &:after {
+//       //   left: 40%;
+//       //   top: 10px;
+//       //   border: solid transparent;
+//       //   content: " ";
+//       //   height: -3px;
+//       //   width: 10px;
+//       //   position: absolute;
+//       //   pointer-events: none;
+//       //   border-left-color: #bec9cf;
+//       //   border-width: 10px;
+//       //   top: 15px;
+//       //   z-index: -1;
+//       //   }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//     }
+
+//       &:last-child{
+//         width: 100%;
+//         height: 100%;
+//         //background-color: white;
+
+//         // ion-icon{
+//         //  border-radius: 10% !important;
+
+//         //   box-shadow: none;
+//         //   &:after{
+//         //     //border-width: 0;
+
+//         //       left: 46px;
+//         //       border: solid transparent;
+//         //       content: " ";
+//         //       height: 0;
+//         //       width: 0;
+//         //       //position: absolute;
+//         //       pointer-events: none;
+//         //       border-left-color: #afdcf8;
+//         //       border-width: 0px;
+//         //       top: 10px;
+
+//         //   }
+//         // }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+
+//       }
+//   }
+
+
+
+
+
+//   @media screen and (max-width: map-get($grid-breakpoints,'lg')){
+//     timeline-item{
+//       width: 100%;
+//       timeline-time{
+//         font-size: 1.6em;
+//        // width: 50%
+//        .completedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #4caf50 !important;
+
+//       }
+//       .pendingFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//         color: #5ccc60 !important;
+//         //color: #659bec !important;
+//       }
+//       .unreachedFont{
+//         font-size: 22px;
+//         font-weight: 500;
+//         color: #fff !important;
+
+//       }
+//       }
+
+//     }
+//   }
+//   @media screen and (max-width: map-get($grid-breakpoints,'md')){
+//     &:before{
+
+//       left: 31%;
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 30%;
+//       width: 10px;
+//       background: #bec9cf;
+//       //left: 20%;
+//       margin-left: -10px;
+//     }
+//     timeline-item{
+//       width: 100%;
+//       ion-card{
+//         margin-left: 0% !important;
+//         overflow-y: scroll;
+//         overflow-x: scroll;
+//         ion-icon{
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//         }
+//       }
+//       ion-icon{
+//         //left: 10%;
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//       }
+
+//       timeline-time{
+//         font-size: 0.8em;
+//         //width: 50%;
+//         left: 5%;
+//         position: relative;
+//         span{
+//           text-align: left;
+//         }
+//         .completedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #4caf50 !important;
+
+//         }
+//         .pendingFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//           color: #5ccc60 !important;
+//           //color: #659bec !important;
+//         }
+//         .unreachedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #fff !important;
+
+//         }
+//       }
+//     }
+//   }
+//   @media screen and (max-width: map-get($grid-breakpoints, 'sm' )){
+//     &:before{
+//       //display: none;
+//       content: '';
+//       position: absolute;
+//       top: 4%;
+//       bottom: 30%;
+//       left: 35%;
+//       width: 10px;
+//       border-left-color: #bec9cf;
+//       //border-left-color: #afdcf8;////
+//       background: #bec9cf;
+//       //margin-left: -10px;
+//     }
+//     timeline-item{
+//       width: 100%;
+//       &:last-child{
+//         height: 100%;
+//         //border-radius: 10% !important;
+
+//       }
+//       ion-icon{
+//         //position: relative;
+//         //float: left;
+//         left: auto;
+//         margin: 0% 0% 0 8%;
+//         // &:after{
+//         //   left: 77%;
+//         //   top: 10px;
+//         //   border: solid transparent;
+//         //   content: " ";
+//         //   height: -3px;
+//         //   width: 10px;
+//         //   position: absolute;
+//         //   pointer-events: none;
+//         //   border-left-color: #bec9cf;
+//         //   border-width: 10px;
+//         //   top: 15px;
+//         //   z-index: -1;
+//         //   //border-left-color: transparent;
+//         //   //border-left-color: #afdcf8;////
+//         // }
+//         .completed{
+//           background: #4caf50 !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .pending{
+//           background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//           // background: #659bec !important;
+//           color: #F1F1F1 !important;
+//         }
+//         .unreached{
+//           background: #adb7bd !important;
+//           color: #F1F1F1 !important;
+//         }
+//       }
+
+//       timeline-time{
+//        // width: 50%;
+//         position: relative;
+//         padding: 0 0 0 0;
+//         //left: 20px;
+//         span{
+//           text-align: left;
+//         }
+//         .completedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #4caf50 !important;
+
+//         }
+//         .pendingFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           //background: linear-gradient(to bottom, #4caf50, #fff) !important;
+//           color: #5ccc60 !important;
+//           //color: #659bec !important;
+//         }
+//         .unreachedFont{
+//           font-size: 22px;
+//           font-weight: 500;
+//           color: #fff !important;
+
+//         }
+//       }
+//       ion-card{
+//         width: calc(100% - 20px) !important;
+//         margin-left: 0% !important;
+//         overflow-y: scroll;
+//         overflow-x: scroll;
+//         ion-icon{
+//           //position: relative;
+//           //float: left;
+//           left: auto;
+//           margin: 0% 0% 0 0%;
+//           color:none !important;
+//           background: none;
+//           border-radius: 50%;
+//           border-left-color: #bec9cf;
+//           font-size: 1.8rem !important;
+//           padding: 0px 0 0 10px;
+//       //border-left-color: #afdcf8;////
+//           // &:after{
+//           //   border-left-color: transparent;
+//           //   border-top-color: #afdcf8;
+//           //   top: 50px;
+//           //   left: 10px;
+//           // }
+//           .completed{
+//             background: #4caf50 !important;
+//             color: #F1F1F1 !important;
+//           }
+//           .pending{
+//             background: linear-gradient(to bottom, #63e061,  #adb7bd) !important;
+
+//             // background: #659bec !important;
+//             color: #F1F1F1 !important;
+//           }
+//           .unreached{
+//             background: #adb7bd !important;
+//             color: #F1F1F1 !important;
+//           }
+//         }
+//       }
+//     }
+//   }
+
+
+
+//   // .timeline timeline-item ion-icon .completed{
+//   //   background: #4caf50 !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//   // .timeline timeline-item ion-icon .pending{
+//   //   background: #659bec !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//   // .timeline timeline-item ion-icon .unreached{
+//   //   background: #adb7bd !important;
+//   //   color: #F1F1F1 !important;
+//   // }
+//       ///////////////////////////////
+
+//       // body{
+//       //   background: #F1F1F1;
+//       // }
+
+//       // .container{
+//       //   width: 1200px;
+//       //   margin: 200px auto;
+//       // }
+
+//       // .timeline{
+//       //   counter-reset: year 2013;
+//       //   position: relative;
+//       // }
+
+//       // .timeline li{
+//       //   list-style: none;
+//       //   float: left;
+//       //   width: 33.3333%;
+//       //   position: relative;
+//       //   text-align: center;
+//       //   text-transform: uppercase;
+//       //   font-family: 'Dosis', sans-serif;
+//       // }
+
+//       // ul:nth-child(1){
+//       //   color: #4caf50;
+//       // }
+
+//       // .timeline ion-icon:before{
+//       //   counter-increment: year;
+//       //   content: counter(year);
+//       //   width: 50px;
+//       //   height: 50px;
+//       //   border: 3px solid #4caf50;
+//       //   border-radius: 50%;
+//       //   display: block;
+//       //   text-align: center;
+//       //   line-height: 50px;
+//       //   margin: 0 auto 10px auto;
+//       //   background: #F1F1F1;
+//       //   color: #000;
+//       //   transition: all ease-in-out .3s;
+//       //   cursor: pointer;
+//       // }
+
+//       // .timeline ion-icon:after{
+//       //   content: "";
+//       //   position: absolute;
+//       //   width: 100%;
+//       //   height: 1px;
+//       //   background-color: grey;
+//       //   top: 25px;
+//       //   left: -50%;
+//       //   z-index: -999;
+//       //   transition: all ease-in-out .3s;
+//       // }
+
+//       // .timeline ion-icon:first-child:after{
+//       //   content: none;
+//       // }
+//       // .timeline ion-icon.active{
+//       //   color: #555555;
+//       // }
+//       // .timeline ion-icon.active:before{
+//       //   background: #4caf50;
+//       //   color: #F1F1F1;
+//       // }
+
+//       // .timeline ion-icon.active + ion-icon:after{
+//       //   background: #4caf50;
+//       // }
+
+
+
+//       ////////////////////////////
+// }
+
+.card-header {
+  color: #ffffff;
+  font-size: small;
+  text-align: center;
+
+  padding: 10px;
+  display: inline-block;
+}
+
+.card {
+  overflow-x: scroll;
+  overflow-y: scroll;
+  border-radius: 8px;
+  background: #adb7bd;
+  margin: 0;
+}

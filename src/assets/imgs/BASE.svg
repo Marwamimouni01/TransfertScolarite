@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="339.186" height="214.499" viewBox="0 0 339.186 214.499">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#33426c"/>
+      <stop offset="1" stop-color="#4993bc"/>
+    </linearGradient>
+    <filter id="BASE" x="0" y="0" width="339.186" height="214.499" filterUnits="userSpaceOnUse">
+      <feOffset dy="12" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feFlood flood-opacity="0.141"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+    <clipPath id="clip-path">
+      <path id="Union_5" data-name="Union 5" d="M8,142.5a8,8,0,0,1-8-8V8A8,8,0,0,1,8,0H259.186a8,8,0,0,1,8,8V134.5a8,8,0,0,1-8,8Z" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="BASE-2" data-name="BASE" transform="translate(36 24)">
+    <g id="BASE-3" data-name="BASE" transform="translate(0 0)">
+      <g transform="matrix(1, 0, 0, 1, -36, -24)" filter="url(#BASE)">
+        <rect id="BASE-4" data-name="BASE" width="267.186" height="142.499" rx="8" transform="translate(36 24)" fill="url(#linear-gradient)"/>
+      </g>
+    </g>
+    <g id="Clip" clip-path="url(#clip-path)">
+      <path id="_2" data-name="2" d="M297.186,261.534S283.279,234,262.019,234c-25.655,0-33.975,49.425-57.516,49.425-14.94,0-34.37-35.07-53.342-35.07-22.039,0-31.024,8.157-52.56,17.388-43.647,18.71-68.6-6.962-68.6-6.962v60.04H297.1Z" transform="translate(-30 -176.321)" fill="rgba(0,0,0,0.1)"/>
+      <path id="_1" data-name="1" d="M297.186,297.767S283.279,284,262.019,284c-25.655,0-33.975,24.712-57.516,24.712-14.94,0-34.37-17.535-53.342-17.535-22.039,0-31.024,4.078-52.56,8.694C54.954,309.226,30,296.39,30,296.39v30.02H297.1Z" transform="translate(-30 -183.911)" fill="rgba(0,0,0,0.1)"/>
+    </g>
+  </g>
+</svg>

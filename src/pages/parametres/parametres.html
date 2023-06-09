@@ -1,0 +1,80 @@
+<div >
+
+  <div class="header">
+    <div class="nav">
+      <div class="row" style="display: flex">
+        <ion-menu-button slot="start" autoHide="false" (click)="openMenu()">
+          <ion-icon  src="../../assets/imgs/LIST.svg"></ion-icon>
+        </ion-menu-button>
+        <ion-col size="10" class="nav">
+          <span>Paramètres</span>
+        </ion-col>
+      </div>
+    </div>
+    <div class="uk-margin uk-padding">
+      <p style="color: #fff">Modifier vos paramètres :</p>
+    </div>
+  </div>
+    <div class="parametres-area" style='height: 400px; overflow-y: scroll;'>
+
+      <div class="para-gbtn">
+        <button class="button-icon" (click)="goInfo()">
+          <img src="../../assets/imgs/user-ico.svg" class="ico-left" alt="" style="margin-right: auto">
+          <span style="margin-right: auto">Informations personnelles</span>
+          <img src="../../assets/imgs/next-ico.svg" class="ico-right" alt="" style="margin-right: 5px">
+        </button>
+
+        <button class="button-icon" (click)="goPass()">
+          <img src="../../assets/imgs/pass-ico.svg" class="ico-left" alt="" style="margin-right: auto">
+          <span style="margin-right: auto">Modifier mot de passe</span>
+          <img src="../../assets/imgs/next-ico.svg" class="ico-right" alt="" style="margin-right: 5px">
+        </button>
+
+      </div>
+    </div>
+
+</div>
+
+<!-- Popup menu logout -->
+
+<div id="modal-logout" class="uk-flex-top" uk-modal>
+  <div style="border-radius: 10px;text-align: center;" class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+
+      <button class="uk-modal-close-default" type="button" uk-close></button>
+
+      <h5 style="color: red">Êtes-vous sûr de vouloir <br> vous déconnecter ?</h5>
+
+      <div class="uk-button-group">
+        <a href="">
+          <img src="../../assets/imgs/valider.svg" alt="">
+          Valider
+        </a>
+        <a href="">
+          <img src="../../assets/imgs/annuler.svg" alt="">
+          Annuler
+        </a>
+      </div>
+
+  </div>
+</div>
+
+<!-- Footer -->
+<nav class="mobile-bottom-nav">
+  <div class="mobile-bottom-nav__item left-menu">
+    <a (click)="goCompte()" class="mobile-bottom-nav__item-content ">
+      <img src="../../assets/imgs/comptes.svg" alt="" style=" width: 23px; height: 23px; align-self: center;">
+      Mes comptes
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item home-menu">
+    <a (click)="goHome()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/home.svg" alt="">
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item right-menu">
+    <a (click)="goAide()" class="mobile-bottom-nav__item-content">
+      <img src="../../assets/imgs/aide.svg" alt="" style="width: 23px; height: 23px; align-self: center;">
+      Aide
+    </a>
+  </div>
+</nav>

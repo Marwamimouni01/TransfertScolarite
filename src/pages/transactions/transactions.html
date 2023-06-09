@@ -1,0 +1,384 @@
+<div >
+
+    <div class="header">
+      <div class="nav">
+        <div class="row">
+          <a  class="slide-icon" (click)="backHome()"><img src="../../assets/imgs/back.svg" alt=""></a>
+          <span>Transactions</span>
+        </div>
+      </div>
+      <ion-slides  spaceBetween="-100">
+
+        <ion-slide>
+          <div class="" >
+              <div class="uk-panel">
+                <img src="../../assets/imgs/CARDS.svg" alt="" style="margin-bottom: -2px !important; width: 83%;">
+                <div class="uk-position-center uk-panel width-100">
+                  <div class="cards-info">
+                    <table class="uk-table">
+                      <tbody>
+                          <tr class="pad-tb-5">
+                              <td class="tab1 text-strong">Numéro dossier</td>
+                              <td class="tab2 align-right"> <p class="num-dossier">{{num_dossier}}</p> </td>
+                          </tr>
+                          <tr class="pad-tb-5">
+                              <td class="tab1 text-strong">Nom bénéficiaire</td>
+                              <td class="tab2 align-right">{{nom_benef}}</td>
+                          </tr>
+                          <tr class="pad-tb-5">
+                              <td class="tab1 text-strong">Validité</td>
+                              <td class="tab2 align-right">{{validite}}</td>
+                          </tr>
+                          <tr class="pad-tb-5">
+                            <td class="tab1 text-strong">Statut</td>
+
+                            <td class="tab2 align-right" *ngIf="statut==='S'">En cours </td>
+
+                            <td class="tab2 align-right" *ngIf="statut==='C'">Clôturé </td>
+
+                            <td class="tab2 align-right"*ngIf="statut==='R'">Rejeté </td>
+
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+            </div>
+          </div>
+
+        </ion-slide>
+
+      </ion-slides>
+
+
+    </div>
+<br>
+    <div class="transaction-area" style=' overflow-y: scroll; height: 600px; padding-bottom: 115%;'>
+      <div class="lists" *ngFor="let mvt of mvts">
+
+      <div class="list uk-card uk-card-default" >
+        <div class="row" style="display: flex">
+          <div class="col-xs-3">
+            <img (click)="goEtatTransfert_1(mvt.REF_REGLEMENT,mvt.CodeBanque,mvt.JourTRK)" src="../../assets/imgs/green-gab.svg" alt="" >
+          </div>
+          <div class="col-xs-9" (click)="openModal('modal-paiement-1');goDetails(mvt)">
+            <div class="ligne1">
+              <span>Montant de l'ordre</span>
+              <span class="solde">{{mvt.MNT_REGLEMENT_TND}} TND</span>
+            </div>
+            <div class="ligne2">
+              <span>Motif de paiement</span>
+              <span [ngSwitch]="mvt.MOTIF_PAIEMENT">
+                  <span class="sejour" *ngSwitchCase="'I'">Installation</span>
+                  <span class="sejour" *ngSwitchCase="'S'">Séjour</span>
+                  <span class="sejour" *ngSwitchCase="'E'">Etude</span>
+              </span>
+
+            </div>
+
+            <div class="ligne2">
+              <span>Date paiement</span>
+              <span class="date">{{mvt.DATE_REGLEMENT}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    </div>
+
+  </div>
+
+
+
+
+<!-- Popup Frais Paimement -->
+<div id="modal-paiement" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+
+      <button class="uk-modal-close-default" type="button"><img src="../../assets/imgs/modal-close.svg"></button>
+
+      <div class="header-modal">
+        <img src="../../assets/imgs/Paiement.svg" alt="">
+        <h4>Paiement</h4>
+      </div>
+
+      <div class="modal-container">
+
+        <table class="uk-table">
+          <tbody>
+              <tr class="pad-tb-5">
+                  <td class="tab1">Référence transaction:</td>
+                  <td class="tab2 blue-dark-color" id="ref_paiement"></td>
+              </tr>
+              <tr class="pad-tb-5">
+                  <td class="tab1">Montant :</td>
+                  <td class="tab2" id="montant_paiement"></td>
+              </tr>
+              <tr class="pad-tb-5">
+                  <td class="tab1">Motif :</td>
+                  <td class="tab2 blue-color" id="motif_paiement"></td>
+              </tr>
+              <tr class="pad-tb-5">
+                <td class="tab1">Date paiement :</td>
+                <td class="tab2" id="date_paiement"></td>
+              </tr>
+              <tr class="pad-tb-5">
+                <td class="tab1">Date valeur :</td>
+                <td class="tab2" id="date_val_paiement"></td>
+              </tr>
+              <tr class="pad-tb-5">
+                <td class="tab1">Compte bénéficiaire :</td>
+                <td class="tab2" id="compte_paiement"></td>
+              </tr>
+
+              <br><br>
+                <a class="btn-modal uk-modal-close" style="color: #fff; text-decoration: none;" (click)="get_swift()" >Swift</a>
+          </tbody>
+        </table>
+      </div>
+
+  </div>
+</div>
+
+
+<!-- Popup Order -->
+<div id="modal-order_1" class="uk-flex-top" uk-modal>
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" style="padding: 65px 25px;">
+
+      <button class="uk-modal-close-default" type="button"><img src="../../assets/imgs/modal-close.svg"></button>
+
+      <div class="etat-order">
+        <div class="etat" style = "margin-bottom: 10%;">
+          <div class="non-valide inline-flex">
+            <div></div> Non validé
+          </div>
+          <div class="encours inline-flex">
+            <div></div> En cours
+          </div>
+          <div class="valide inline-flex">
+            <div></div> validé
+          </div>
+          <div class="problem inline-flex">
+            <div></div> Problème
+          </div>
+        </div>
+      </div><br>
+
+      <div class="modal-container">
+
+        <div [ngSwitch]="etat_1.INITIE_WEB_MOBILE">
+          <div *ngSwitchCase="'V'">
+
+              <div class="liste-etat valid-item">
+                <div class="numero">1</div>
+                <span>Initié Web/Mobile</span>
+              </div>
+
+
+              <div class="liste-etat encours-item" *ngIf="etat_1.PRISE_EN_CHARGE_SIEGE !== 'V'">
+                <div class="numero">2</div>
+                <span>Prise en charge au niveau du Back Office</span>
+              </div>
+
+              <div class="liste-etat valid-item" *ngIf="etat_1.PRISE_EN_CHARGE_SIEGE === 'V'">
+                <div class="numero">2</div>
+                <span>Prise en charge au niveau du Back Office</span>
+              </div>
+
+
+              <div class="liste-etat encours-item" *ngIf="etat_1.VALIDATION_SIEGE !== 'V'">
+                <div class="numero">3</div>
+                <span>Règlement validé au niveau du Back Office</span>
+              </div>
+
+              <div class="liste-etat valid-item" *ngIf="etat_1.VALIDATION_SIEGE === 'V'">
+                <div class="numero">3</div>
+                <span>Règlement validé au niveau du Back Office</span>
+              </div>
+
+
+              <div class="liste-etat encours-item" *ngIf="etat_1.SWIFT_GENERE !== 'V'">
+                <div class="numero">4</div>
+                <span>Swift généré</span>
+              </div>
+
+
+              <div class="liste-etat valid-item" *ngIf="etat_1.SWIFT_GENERE === 'V'" >
+                <div class="numero">4</div>
+              <span (click)="GoTracker()" *ngIf="statuuut==='S' && JourTRK <= 60"> Swift généré/Suivi tracker</span>
+                <img *ngIf="statuuut==='S'  && JourTRK<=60 " (click)="GoTracker()" style=" margin-left: 3%; height: 33px; margin-top: 1%;"  src="../../assets/imgs/swift_images.png">
+
+                <span  *ngIf="statuuut==='C'||statuuut==='R'"> Swift généré</span>
+                <span  *ngIf="statuuut==='S' && JourTRK > 60 "> Swift généré</span>
+
+
+              </div>
+
+          </div>
+
+
+          <div *ngSwitchCase="'NV'">
+
+              <div class="liste-etat encours-item" *ngIf="etat_1.PRISE_EN_CHARGE_AGENCE !== 'V'">
+                <div class="numero">1</div>
+                <span>Prise en charge au niveau de l'agence</span>
+              </div>
+
+              <div class="liste-etat valid-item" *ngIf="etat_1.PRISE_EN_CHARGE_AGENCE === 'V'">
+                <div class="numero">1</div>
+                <span>Prise en charge au niveau de l'agence</span>
+              </div>
+
+
+              <div class="liste-etat encours-item" *ngIf="etat_1.VALIDATION_AGENCE !== 'V'">
+                <div class="numero">2</div>
+                <span>Règlement validé au niveau de l'agence</span>
+              </div>
+
+              <div class="liste-etat valid-item" *ngIf="etat_1.VALIDATION_AGENCE === 'V'">
+                <div class="numero">2</div>
+                <span>Règlement validé au niveau de l'agence</span>
+              </div>
+
+
+              <div class="liste-etat encours-item" *ngIf="etat_1.PRISE_EN_CHARGE_SIEGE !== 'V'">
+                <div class="numero">3</div>
+                <span>Prise en charge au niveau du Back Office</span>
+              </div>
+
+              <div class="liste-etat valid-item" *ngIf="etat_1.PRISE_EN_CHARGE_SIEGE === 'V'">
+                <div class="numero">3</div>
+                <span>Prise en charge au niveau du Back Office</span>
+              </div>
+              <div class="liste-etat encours-item" *ngIf="etat_1.VALIDATION_SIEGE !== 'V'">
+                <div class="numero">4</div>
+                <span>Règlement validé au niveau du Back Office</span>
+              </div>
+              <div class="liste-etat valid-item" *ngIf="etat_1.VALIDATION_SIEGE === 'V'">
+                <div class="numero">4</div>
+                <span>Règlement validé au niveau du Back Office</span>
+              </div>
+              <div class="liste-etat encours-item" *ngIf="etat_1.SWIFT_GENERE !== 'V'">
+                <div class="numero">5</div>
+                <span>Swift généré</span>
+              </div>
+
+
+
+              <div class="liste-etat valid-item" *ngIf="etat_1.SWIFT_GENERE === 'V'" >
+                <div class="numero">5</div>
+                 <span (click)="GoTracker()" *ngIf="statuuut==='S' && JourTRK<60"> Swift généré/Suivi tracker</span>
+                <!-- <span (click)="GoTracker()" *ngIf="diffInMs <60"> Swift généré/Suivi tracker</span> -->
+
+                <!-- <ion-icon  *ngIf="statuuut=='S'  && JourTRK<60 " style="font-size: 1.6em;font-weight: bold;margin-top: 5%;margin-left: 2%;" name="fastforward" is-active="false"></ion-icon> -->
+                  <img *ngIf="statuuut==='S'  && JourTRK<=60 " (click)="GoTracker()" style=" margin-left: 3%; height: 33px; margin-top: 1%;"  src="../../assets/imgs/swift_images.png">
+
+                <span  *ngIf="statuuut==='C'||statuuut==='R'"> Swift généré</span>
+                <span  *ngIf="statuuut==='S' && JourTRK>60 "> Swift généré</span>
+
+              </div>
+
+          </div>
+      </div>
+
+      </div>
+
+    </div>
+</div>
+
+
+<!-- Popup menu logout -->
+<div id="modal-logout" class="uk-flex-top" uk-modal>
+  <div style="border-radius: 10px;text-align: center;" class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+      <button class="uk-modal-close-default" type="button"><img src="../../assets/imgs/modal-close.svg"></button>
+      <h5 style="color: red">Êtes-vous sûr de vouloir <br> vous déconnecter ?</h5>
+      <div class="uk-button-group">
+        <a (click)="goLogin()" class="uk-modal-close">
+          <img src="../../assets/imgs/valider.svg" alt="">
+          Valider
+        </a>
+        <a class="uk-modal-close">
+          <img src="../../assets/imgs/annuler.svg" alt="">
+          Annuler
+        </a>
+      </div>
+
+  </div>
+</div>
+
+<!-- Footer -->
+
+<nav class="mobile-bottom-nav">
+  <div class="mobile-bottom-nav__item left-menu">
+    <a (click)="goCompte()" class="mobile-bottom-nav__item-content ">
+      <img src="../../assets/imgs/comptes.svg" alt="" style=" width: 23px; height: 23px; align-self: center;">
+      Mes comptes
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item home-menu">
+    <a (click)="goHome()" class="mobile-bottom-nav__item-content ">
+      <img src="../../assets/imgs/home.svg" alt="">
+    </a>
+  </div>
+  <div class="mobile-bottom-nav__item right-menu">
+    <a (click)="goAide()" class="mobile-bottom-nav__item-content ">
+      <img src="../../assets/imgs/aide.svg" alt="" style=" width: 23px; height: 23px; align-self: center;">
+      Aide
+    </a>
+  </div>
+</nav>
+
+
+<!--Transaction details modal-->
+<div id="modal-paiement-1" class="uk-flex-top" uk-modal >
+  <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical" style="background-color: #fefefe;
+    margin: 15% auto;
+    padding: 15px;
+    width: 95%;
+    border-radius: 10px;
+    height: auto;
+    text-align: center;">
+
+    <button class="uk-modal-close-default"  type="button" (click)="reset('modal-paiement-1')" uk-close style="border-radius: 50%; color: black; width: 25px; height: 25px; border: 1px solid grey"></button>
+    <img src="../../assets/imgs/Paiement.svg" alt="">
+    <h3 style="color:grey;margin-top: 15px">Paiement</h3>
+    <div class="ion-padding" style="font-size: 14px; padding-left: 0; padding-right: 0;">
+      <table class="uk-table">
+        <tbody>
+        <tr class="pad-tb-5">
+          <td class="tab1">Reférence transaction :</td>
+          <td class="tab2 blue-color" id="ref_paiement_1"></td>
+        </tr>
+        <tr class="pad-tb-5">
+          <td class="tab1">Montant :</td>
+          <td class="tab2" id="montant_paiement_1"></td>
+        </tr>
+        <tr class="pad-tb-5">
+          <td class="tab1">Motif :</td>
+          <td class="tab2" id="motif_paiement_1"></td>
+        </tr>
+        <tr class="pad-tb-5">
+          <td class="tab1">Date d'execution :</td>
+          <td class="tab2" id="date_paiement_1"></td>
+        </tr>
+        <tr class="pad-tb-5">
+          <td class="tab1">Date valeur :</td>
+          <td class="tab2" id="date_val_paiement_1"></td>
+        </tr>
+        <tr class="pad-tb-5">
+          <td class="tab1">Compte bénéficiaire :</td>
+          <td class="tab2" id="compte_paiement_1"></td>
+        </tr>
+        <br><br>
+        </tbody>
+      </table>
+      <div>
+        <ion-button class="btn-modal" expand="block" [disabled]="UserName?.toLowerCase() === 'test_tfb'" (click)="get_swift()" *ngIf="UserName?.toLowerCase() !== 'test_tfb'">
+          Swift
+        </ion-button>
+      </div>
+    </div>
+
+  </div>
+</div>

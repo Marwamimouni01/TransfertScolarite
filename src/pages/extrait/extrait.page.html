@@ -1,0 +1,205 @@
+<div class="scroll-content" style="overflow-y: hidden !important">
+
+  <div class="header">
+    <div class="nav">
+      <div class="row">
+        <a  class="slide-icon" (click)="backHome()"><img src="../../assets/imgs/back.svg" alt=""></a>
+        <ion-col size="8" class="nav">
+          <span>Extrait</span>
+        </ion-col>
+      </div>
+    </div>
+    <div class="uk-margin uk-padding">
+      <p style="color: #fff">Extrait de Compte:</p>
+    </div>
+  </div>
+
+  <br/>
+
+  <div class="rowDepG" style="">
+
+    <span class="transaction-titre" *ngIf=" mvts.length > 0 " style="padding-left: 7%;">Dernières Transactions</span>
+
+    <br/>
+    <div class="lists" style="  padding-top: 8px; padding-bottom: 80%;  overflow-y:scroll ; height: 600px;">
+      <div *ngFor="let mvt of mvts |slice:0:5" class="list uk-card uk-card-default"
+           style="height: 90px; margin-top: 20px; margin-bottom: 20px;  ">
+        <div style="    padding-top: 10px;
+    margin-right: 20px;" (click)="goPopup(mvt.Libelle,mvt.Montant,mvt.Date_Operation,mvt.Signe, mvt.Devise)"
+             uk-toggle="target: #modal-retrait-gab-extrait">
+          <ion-row>
+            <div class="col-xs-3" style="">
+              <img *ngIf="mvt.Signe === 'Debit' " src="../../../assets/imgs/red-gab.svg" alt="">
+              <img *ngIf="mvt.Signe === 'Credit' " src="../../../assets/imgs/green-gab.svg" alt="">
+            </div>
+
+
+            <div class="col-xs-9">
+              <div class="ligne1">
+              <span style="font-size: 14px; text-transform: capitalize"
+              >Montant</span
+              >
+                <span class="solde" *ngIf="mvt.Signe === 'Credit' " style="color:#17c135; font-weight: bold;   float: right; margin-right: 10px;"
+                 >{{mvt.Montant.replace(',', '.')}}  {{mvt.Devise}}</span
+                 >
+                <span class="solde" class="solde" *ngIf="mvt.Signe === 'Debit' " style="color:red; font-weight: bold;   float: right; margin-right: 10px;"
+                >{{mvt.Montant.replace(',', '.')}}  {{mvt.Devise}}</span
+                >
+              </div>
+              <div class="ligne2">
+                <span style="font-size: 10px;">{{(mvt.Libelle).replace("FAV COMPTE TENU", " ")}}</span>
+              </div>
+
+              <div class="ligne2">
+                <span class="date" style="font-size: 12px;">Date opération</span>
+                <span style="float: right; font-size: 12px;"
+                      class="date">{{mvt.Date_Operation.replace('/', '-').replace('/', '-')}}</span>
+              </div>
+            </div>
+          </ion-row>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <nav class="mobile-bottom-nav">
+    <div class="mobile-bottom-nav__item left-menu">
+      <a (click)="goCompte()" class="mobile-bottom-nav__item-content ">
+        <img src="../../assets/imgs/comptes.svg" alt="" style=" width: 23px; height: 23px; align-self: center;">
+        Mes comptes
+      </a>
+    </div>
+    <div class="mobile-bottom-nav__item home-menu">
+      <a (click)="goHome()" class="mobile-bottom-nav__item-content">
+        <img src="../../assets/imgs/home.svg" alt="">
+      </a>
+    </div>
+    <div class="mobile-bottom-nav__item right-menu">
+      <a (click)="goAide()" class="mobile-bottom-nav__item-content">
+        <img src="../../assets/imgs/aide.svg" alt="" style="width: 23px; height: 23px; align-self: center;">
+        Aide
+      </a>
+    </div>
+  </nav>
+
+  <!-- Popup Retrait GAB -->
+
+  <div id="modal-retrait-gab-extrait" class="uk-flex-top" uk-modal>
+    <div
+      class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical"
+      style="
+        padding: 35px 28px;
+        text-align: center;
+        border-radius: 10px;
+        color: #aa9e9e;
+      "
+    >
+      <button
+        class="uk-modal-close-default"
+        type="button"
+        uk-close
+        style="border: 1px solid #9eafb5; border-radius: 22px"
+      ></button>
+
+      <div class="header-modal">
+        <img src="../../../assets/imgs/gab-modal.svg" alt=""/>
+        <h3
+          id="canal_ope"
+          style="text-transform: capitalize; font-size: 14px"
+        ></h3>
+      </div>
+      <br/>
+
+      <div class="modal-container">
+        <table class="uk-table">
+          <tbody>
+          <tr class="pad-tb-5">
+            <td
+              style="
+                  font-size: 10px;
+                  font-weight: bold;
+                  text-align: left;
+                  width: 26%;
+                "
+              class="titre"
+            >
+              Libellé :
+            </td>
+            <td
+              style="
+                  font-weight: bold;
+                  color: black;
+                  font-size: 10px;
+                  text-align: center;
+                "
+              class="agence-titre"
+              id="lib_ope"
+            ></td>
+          </tr>
+          <br/>
+          <tr class="pad-tb-5">
+            <td
+              style="font-size: 10px; font-weight: bold; text-align: left"
+              class="titre"
+            >
+              Montant :
+            </td>
+            <td
+              style="font-weight: bold; font-size: 10px; text-align: center"
+              class="mountant-titre"
+              id="montant_ope"
+            ></td>
+          </tr>
+          <br/>
+          <tr class="pad-tb-5">
+            <td
+              style="font-size: 10px; font-weight: bold; text-align: left"
+              class="titre"
+            >
+              Date :
+            </td>
+            <td
+              style="font-size: 10px; font-weight: bold; text-align: center"
+              class="agence-titre"
+              id="date_ope"
+            ></td>
+          </tr>
+          <br/>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Pas de comptes -->
+
+  <div id="modal-pasdecomptes" class="uk-flex-top" uk-modal>
+    <div
+      class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical"
+      style="padding: 7px 15px 34px 15px; border-radius: 30px"
+    >
+      <h5 style="color: red">
+        Vous n'avez pas de comptes <br/>
+        épargne associés à ce<br/>compte!
+      </h5>
+      <h5 class="" style="color: grey">
+        Veuillez ouvrir un compte <br/>
+        épargne <br/>
+      </h5>
+
+      <div class="uk-button-group" style="padding-left: 42%">
+        <a
+          class="uk-modal-close"
+          class="uk-modal-close-default"
+          style="width: 100px"
+        >
+          <img src="../../../assets/imgs/valider.svg" alt=""/>
+          Ok
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
