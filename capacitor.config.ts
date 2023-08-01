@@ -2,7 +2,7 @@ import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'app.stb.digitransfert',
-  appName: 'Digi Transfert',
+  appName: 'DigiTransfert Scolarité',
   webDir: 'www',
   bundledWebRuntime: false,
   plugins: {

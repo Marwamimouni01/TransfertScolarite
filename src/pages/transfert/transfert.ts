@@ -385,7 +385,7 @@ export class TransfertPage {
 
     this.http.post(this.adresse_url + 'api/InitiationVirementSco', JSON.stringify(body), this.options)
       .subscribe((data: any) => {
-        data.Status="1";
+        
         if (data.Status == "Otp non valide"){
           (<HTMLInputElement>document.getElementById("input1")).value = "";
           (<HTMLInputElement>document.getElementById("input2")).value = "";

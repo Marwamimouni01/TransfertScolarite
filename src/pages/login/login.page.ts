@@ -33,7 +33,7 @@ export class LoginPage implements OnInit {
 
   public link_Update: any = this;
   public latest_APK_version: any = this;
-  public apk_ver = '3.1.1';
+  public apk_ver = '3.1.2';
   public numerodetel: any;
 
   public newpassword: any;
