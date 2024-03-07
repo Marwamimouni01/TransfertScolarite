@@ -33,7 +33,7 @@ export class LoginPage implements OnInit {
 
   public link_Update: any = this;
   public latest_APK_version: any = this;
-  public apk_ver = '3.1.2';
+  public apk_ver = '3.1.3';
   public numerodetel: any;
 
   public newpassword: any;
@@ -136,6 +136,7 @@ export class LoginPage implements OnInit {
       )
 
       .subscribe((data: any) => {
+    
         if (data.statut == 'Critique' || data.statut == 'Importante') {
           this.link_Update = data.url_APK;
           this.latest_APK_version = data.version_APK;

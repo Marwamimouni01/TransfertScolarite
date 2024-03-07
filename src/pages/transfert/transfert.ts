@@ -156,7 +156,7 @@ export class TransfertPage {
 
     let bodyotp = {
       "login": this.UserName,
-      "action": "Resetpassword",
+      "action": "InitiationVirementScolarite",
       "canal": this.canal,
       "application": "DigiTransfert"
     }
@@ -186,7 +186,7 @@ export class TransfertPage {
     this.otp = input1 + input2 + input3 + input4 + input5;
     let bodyfindotp = {
       "login": this.UserName,
-      "action": "Resetpassword",
+      "action": "InitiationVirementScolarite",
       "otp": this.otp
     }
 
@@ -355,8 +355,15 @@ export class TransfertPage {
   }
 
 
-  transfert()
+  async transfert()
   {
+
+    const loader = await this.loadingCtrl.create({
+      message: "Veuillez patienter SVP …",
+    });
+    await loader.present();
+
+
     var input1 = (<HTMLInputElement>document.getElementById("input1")).value;
     var input2 = (<HTMLInputElement>document.getElementById("input2")).value;
     var input3 = (<HTMLInputElement>document.getElementById("input3")).value;
@@ -380,7 +387,7 @@ export class TransfertPage {
       "tiers":this.referentiel,
       "login":this.UserName,
       "otp":this.otp,
-      "action":"Initiation virement scolarite"
+      "action":"InitiationVirementScolarite"
     }
 
     this.http.post(this.adresse_url + 'api/InitiationVirementSco', JSON.stringify(body), this.options)
@@ -417,9 +424,12 @@ export class TransfertPage {
           this.presentAlert("Erreur, veuillez contacter l'administrateur !");
           this.fermerVirement();
         }
+        loader.dismiss();
 
       }, error => {
+        loader.dismiss();
         this.fermerVirement();
+        
         if (error.status !== 401) {
           this.presentAlert("Erreur, veuillez contacter l'administrateur !");
         }
