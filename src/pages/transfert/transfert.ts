@@ -374,8 +374,6 @@ export class TransfertPage {
 
 
     this.referentiel=localStorage.getItem("referentiel")
-
-
     let body = {
       "NUM_DOSSIER": this.num_dossier,
       "DATE_DOSSIER": this.date_dossier,
@@ -404,7 +402,6 @@ export class TransfertPage {
         }
         else if(data.Status === "1") {
           this.fermerVirement();
-
           this.presentAlert("Opération de transfert a été effectuée avec succès !");
           this.router.navigate(['/dossiers']);
         }

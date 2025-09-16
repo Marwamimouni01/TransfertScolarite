@@ -244,7 +244,9 @@ export class DossiersPage {
             let currentIndex = this.getActiveIndex();
             setTimeout(() => {
               let body = {
-                 login: this.UserName
+               // login: this.UserName
+                login: "2523S"
+                // login:"lahiouel"
                 
               }
               this.http.post(this.adresse_url_AD + "WSActiveDirectory/api/LoginEncrypted", JSON.stringify(body), this.options)
@@ -285,6 +287,7 @@ export class DossiersPage {
                   let body1 = {
                     "cryptedCpt": this.numCompte,
                   }
+                  
                   this.http.post(this.adresse_url + "comptes/dossierScolarite_cryptedData", JSON.stringify(body1), this.options)
 
                     .subscribe((dossierScolarite_cryptedDataResponse: any) => {

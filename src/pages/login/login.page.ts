@@ -33,7 +33,7 @@ export class LoginPage implements OnInit {
 
   public link_Update: any = this;
   public latest_APK_version: any = this;
-  public apk_ver = '3.1.3';
+  public apk_ver = '3.1.6';
   public numerodetel: any;
 
   public newpassword: any;
@@ -311,6 +311,7 @@ export class LoginPage implements OnInit {
                   this.numero_tel = data.statut.substring(7);
                   if (data.statut == 'True') {
                     loader.dismiss();
+                    localStorage.setItem("pwd",this.Password);
                     this.router.navigate(['/dossiers'], {
                       queryParams: {
                         UserName: this.UserName,
